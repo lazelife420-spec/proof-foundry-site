@@ -33,3 +33,11 @@ brand/*.pdf
 
 # Local preview dependencies
 /node_modules/
+
+# Session artifacts (review packs, agent screenshots, local tool state)
+.claude/
+_cp*.png
+PF_V5_PRIVATE_PREVIEW_CHATGPT_REVIEW_PACK.zip
+00_README_REVIEW_SUMMARY.md
+01_PRIVATE_PREVIEW_GATE_REPORT.md
+/candidate-public-functions/
