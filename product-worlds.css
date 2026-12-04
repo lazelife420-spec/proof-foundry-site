@@ -237,6 +237,9 @@
 .product-forgecast .hero-joint{position:relative;left:auto;bottom:auto;width:170px;margin:-30px 0 0 -65px;z-index:2}
 .product-forgecast .hero-joint::before{content:"";position:absolute;right:15px;top:-22px;height:48px;width:12px;background:linear-gradient(90deg,#344d56,#b2c0b9,#384d56);z-index:-1}
 .product-forgecast .hero-joint svg{height:110px}
+/* Two-column layouts (701px and up): drop the joint below the screenshot caption so its post no longer crosses the
+   caption's last line (audit L-05). Phones keep the later max-width:700px rule. */
+@media(min-width:701px){.product-forgecast .hero-joint{margin-top:8px}}
 .product-forgecast .world-outcomes .pp-generated-grid{display:grid;grid-template-columns:.8fr 1.6fr;gap:65px;padding:35px 0 65px;border-top:1px solid #b8c9c337}
 .product-forgecast .world-outcomes .pp-section-head h2{font-size:clamp(32px,3.4vw,46px);max-width:12ch;margin:20px 0 28px}
 .product-forgecast .world-outcomes .pp-section-head>p:last-child{font-size:15px;color:#bdcbd0}
@@ -251,7 +254,7 @@
 .product-forgecast .weather-planning-copy{padding-bottom:65px}.product-forgecast .weather-planning-lede{font-family:var(--pf-serif,Georgia,serif);font-size:clamp(36px,4vw,56px);line-height:1.08;letter-spacing:-.04em;color:#e8e7d6}
 .product-forgecast .weather-planning-copy>p:not(.weather-planning-lede){font-size:15px;color:#c0cec9;margin-top:25px;max-width:34ch}.product-forgecast .weather-planning-copy>a{display:inline-block;margin-top:28px;font-size:13px}
 .product-forgecast .weather-dayline{padding:65px 55px 50px;background:linear-gradient(145deg,#43606d,#223d4b 75%);border:0;margin-block:25px 80px}
-.product-forgecast .weather-dayline .experience-heading{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 60px;margin-bottom:40px}.product-forgecast .weather-dayline .experience-heading>.kicker{grid-column:1/-1}.product-forgecast .weather-dayline .experience-heading h2{font-size:clamp(36px,4.4vw,60px);max-width:10ch}.product-forgecast .weather-dayline .experience-heading>p:last-child{align-self:end;max-width:37ch;color:#c3d3d8;margin:0}
+.product-forgecast .weather-dayline .experience-heading{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 60px;margin-bottom:40px}.product-forgecast .weather-dayline .experience-heading>.kicker{grid-column:1/-1;color:#e4d6bd}.product-forgecast .weather-dayline .experience-heading h2{font-size:clamp(36px,4.4vw,60px);max-width:10ch}.product-forgecast .weather-dayline .experience-heading>p:last-child{align-self:end;max-width:37ch;color:#c3d3d8;margin:0}
 .product-forgecast .forecast-scene{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:30px 0}
 .product-forgecast .forecast-reading{display:flex;flex-direction:column;align-items:start;position:relative}.product-forgecast .forecast-place{font:10px var(--pf-mono);color:#c8d7d8}.product-forgecast .forecast-temp{font-size:clamp(100px,14vw,190px);font-weight:350;letter-spacing:-.08em;line-height:1.15;margin-left:-.04em;color:#edf0e7}.product-forgecast .forecast-temp>span{font-size:.5em;vertical-align:top;line-height:1.8}
 .product-forgecast .forecast-condition{font-size:21px}.product-forgecast .forecast-time{font:11px var(--pf-mono);color:#c2d1d4;margin-top:12px}

@@ -163,6 +163,7 @@
     if (finder) {
       const cards=[...document.querySelectorAll('[data-directory-entry]')];
       const query=finder.elements.query, group=finder.elements.group, availability=finder.elements.availability;
+      if (!query || !group) return;
       const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       // The finder searches a fixed text per card (group, name, availability, purpose, state and note), read once, so a
       // query's result never depends on which parts of a card are currently rendered. A card with a public download also
@@ -207,9 +208,10 @@
         const filtering=terms.length>0||!!group.value||!!(availability&&availability.value);
         // No number at rest. Once a filter has been cleared, the status says so ("All shown"), so the reset is announced.
         const status=finder.querySelector('[data-directory-count]');
-        status.textContent=filtering?count+' shown':(status.textContent?'All shown':'');
+        if (status) status.textContent=filtering?count+' shown':(status.textContent?'All shown':'');
         for (const radio of finder.querySelectorAll('.directory-chip input')) radio.checked=radio.value===(availability?availability.value:'');
-        document.querySelector('[data-directory-empty]').hidden=count!==0;
+        const empty=document.querySelector('[data-directory-empty]');
+        if (empty) empty.hidden=count!==0;
         // The history entry keeps the query and category, so Back restores them even without the page cache. It is saved
         // once typing pauses (and when the page is left), so the browser never throttles it.
         clearTimeout(saveTimer);saveTimer=setTimeout(save,400);

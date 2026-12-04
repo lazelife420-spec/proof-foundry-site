@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = 'C:/Users/KickA/pf-v5-continuity';
+const root = path.resolve(__dirname, '..');
 const publicDir = path.join(root, 'public');
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site-manifest.json'), 'utf8'));

@@ -1,4 +1,6 @@
 const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
 
 const cssFiles = [
   'styles.css',
@@ -12,7 +14,7 @@ const cssFiles = [
 ];
 
 for (const file of cssFiles) {
-  const content = fs.readFileSync(`C:/Users/KickA/pf-v5-continuity/${file}`, 'utf8');
+  const content = fs.readFileSync(`${root}/${file}`, 'utf8');
   console.log(`\n=== ${file} ===`);
   const lines = content.split('\n');
   for (let i = 0; i < lines.length; i++) {

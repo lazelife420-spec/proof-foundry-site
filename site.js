@@ -276,51 +276,6 @@
     indicate();
   }
 
-  function initWorkbench() {
-    var workbench = document.querySelector("[data-workbench]");
-    if (!workbench) return;
-    var panels = Array.from(workbench.querySelectorAll("[data-workbench-product]"));
-    var tabs = workbench.querySelector(".pf-workbench-tabs");
-    if (!panels.length || !tabs) return;
-    tabs.setAttribute("role", "tablist");
-    var buttons = panels.map(function (panel) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.id = "tab-" + panel.id;
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-controls", panel.id);
-      button.textContent = panel.dataset.workbenchName;
-      panel.setAttribute("role", "tabpanel");
-      panel.setAttribute("aria-labelledby", button.id);
-      panel.tabIndex = 0;
-      tabs.append(button);
-      return button;
-    });
-    function select(index, focus) {
-      // Dormant captures carry no fetchable source. Load only the selected
-      // panel; noscript retains all seven authentic captures as ordinary HTML.
-      var picture = panels[index].querySelector("[data-workbench-preview]");
-      if (picture && picture.hidden) {
-        picture.querySelectorAll("[data-srcset]").forEach(function (source) { source.srcset = source.dataset.srcset; });
-        var image = picture.querySelector("img");
-        image.src = image.dataset.src;
-        picture.hidden = false;
-      }
-      panels.forEach(function (panel, i) { panel.hidden = i !== index; });
-      buttons.forEach(function (button, i) { button.setAttribute("aria-selected", String(i === index)); button.tabIndex = i === index ? 0 : -1; });
-      if (focus) { buttons[index].focus({ preventScroll: true }); buttons[index].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" }); }
-    }
-    buttons.forEach(function (button, index) {
-      button.addEventListener("click", function () { select(index, false); });
-      button.addEventListener("keydown", function (event) {
-        var next = event.key === "ArrowRight" ? (index + 1) % buttons.length : event.key === "ArrowLeft" ? (index + buttons.length - 1) % buttons.length : event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : -1;
-        if (next !== -1) { event.preventDefault(); select(next, true); }
-      });
-    });
-    tabs.hidden = false;
-    select(0, false);
-  }
-
   function initSupportDraft() {
     var draft = document.querySelector("[data-support-draft]");
     var output = document.getElementById("diagnostic-template");
@@ -481,12 +436,24 @@
     });
   }
 
+  // proof.html previously ran this inline: open the linked receipt card and
+  // keep following hash changes to other receipts.
+  function initReceiptHashLinks() {
+    if (!document.querySelector(".receipt-card")) return;
+    function openLinkedReceipt() {
+      const card = document.getElementById(location.hash.slice(1));
+      if (card?.classList.contains("receipt-card")) card.querySelector(".receipt-details").open = true;
+    }
+    openLinkedReceipt();
+    addEventListener("hashchange", openLinkedReceipt);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initNavToggle();
       initSha256Copy();
       initTemplateCopy();
-      initWorkbench();
+
       initScreenshots();
       initProductWayfinding();
       initSupportDraft();
@@ -494,12 +461,13 @@
       initDisclosureCues();
       initMotion();
       initFilmPosters();
+      initReceiptHashLinks();
     });
   } else {
     initNavToggle();
     initSha256Copy();
     initTemplateCopy();
-    initWorkbench();
+
     initScreenshots();
     initProductWayfinding();
     initSupportDraft();
@@ -507,5 +475,6 @@
     initDisclosureCues();
     initMotion();
     initFilmPosters();
+    initReceiptHashLinks();
   }
 })();

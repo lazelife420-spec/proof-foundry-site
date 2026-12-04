@@ -1,10 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 
+const root = path.resolve(__dirname, '..');
 const products = ['cache-vault', 'cleanroom', 'forgecast', 'ghostlayer', 'lights-out', 'proofshot', 'reality-gate'];
 
 for (const p of products) {
-  const filePath = `C:/Users/KickA/pf-v5-continuity/public/${p}/index.html`;
+  const filePath = `${root}/public/${p}/index.html`;
   const html = fs.readFileSync(filePath, 'utf8');
   const acqMatch = html.match(/data-acquisition-available="([^"]*)"/i);
   const navMatch = html.match(/<nav class="pf-product-navigation"[^>]*>([\s\S]*?)<\/nav>/i);
