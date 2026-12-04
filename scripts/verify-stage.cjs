@@ -28,8 +28,7 @@ async function main() {
       served.push({ file: r.file, sha256: h });
     }));
   }
-  served.sort((a, b) => a.file.localeCompare(b.file));
-  expected.sort((a, b) => a.file.localeCompare(b.file));
+  served.sort((a, b) => expected.findIndex(r => r.file === a.file) - expected.findIndex(r => r.file === b.file));
   if (mismatches.length) { console.log("BYTE MISMATCHES:", mismatches.slice(0, 10)); process.exitCode = 1; return; }
   console.log("served bytes: all", served.length, "files identical");
 
