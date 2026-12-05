@@ -180,6 +180,9 @@ Assert-Truth ($LASTEXITCODE -eq 0 -and $homeMaterialDate -match '^\d{4}-\d{2}-\d
 # NOT_ESTABLISHED): /proof/ moved (ForgeCast build line no longer names a
 # production signing identity); / (Home) moved via ForgeCast homepage card;
 # their literals move with their sitemap dates.
+# 2026-11-27 Lights Out v11.3.4: /, /software/, /lights-out/, /roadmap/, /support/
+# /proof/ and /truth-files/lights-out/ render the new release and name; their literals move with their
+# sitemap dates.
 # 2026-12-03 product-media pass: WebP sibling <picture>/<source> markup moved
 # /lights-out/ and /proofshot/ content inputs; the Cache Vault and Reality Gate
 # card-frame marks (products/*/logo.svg + manifest markSvg) moved /cache-vault/,
@@ -192,11 +195,12 @@ $reconciledLastmod = @{
   'https://theprooffoundry.com/lights-out/' = '2026-12-03'
   'https://theprooffoundry.com/proofshot/' = '2026-12-03'
   'https://theprooffoundry.com/reality-gate/' = '2026-12-03'
-  'https://theprooffoundry.com/roadmap/' = '2026-10-25'
+  'https://theprooffoundry.com/roadmap/' = '2026-11-27'
   'https://theprooffoundry.com/software/' = '2026-12-03'
-  'https://theprooffoundry.com/support/' = '2026-11-05'
-  'https://theprooffoundry.com/proof/' = '2026-11-06'
+  'https://theprooffoundry.com/support/' = '2026-11-27'
+  'https://theprooffoundry.com/proof/' = '2026-11-27'
   'https://theprooffoundry.com/truth-files/' = '2026-11-05'
+  'https://theprooffoundry.com/truth-files/lights-out/' = '2026-11-27'
 }
 foreach ($kv in $headLastmod.GetEnumerator()) {
   if ($kv.Key -eq 'https://theprooffoundry.com/proof-standard/') { continue }
