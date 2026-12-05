@@ -336,7 +336,7 @@ foreach ($target in $TargetUrls) {
     Test-UrlContent -Url "$target/lights-out/" -Name "product truth" -ContainsPatterns @(
         "Wi-Fi Guard",
         "ForgeCast Weather",
-        "Windows $(Esc $loPublicVer) is the current public release, published 2026-11-27",
+        "Windows $(Esc $loPublicVer) is the current public release, published 2026-12-05",
         "No successor candidate is open",
         "no companion $(Esc $loCompanionBuiltVer) build has been released publicly",
         "Android companion $(Esc $loCompanionPublicVer)"
