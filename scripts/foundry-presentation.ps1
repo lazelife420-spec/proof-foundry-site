@@ -11,10 +11,11 @@ function Get-FoundryHeroDimensions([string]$Src) {
 }
 function Get-FoundryHeroWebp([string]$Src) {
   if ($Src -cnotmatch '^/assets/[A-Za-z0-9_./-]+\.png$' -or $Src -match '/\.{1,2}(?:/|$)') { return '' }
-  $stem = [IO.Path]::GetFileNameWithoutExtension($Src)
-  $items = @(Get-ChildItem -LiteralPath (Join-Path $root 'assets/studio') -File -Filter ($stem + '-*.webp') | Where-Object { $_.Name -match ('^' + [regex]::Escape($stem) + '-[0-9]+\.webp$') } | Sort-Object { [int]([regex]::Match($_.Name, '-([0-9]+)\.webp$').Groups[1].Value) })
+  $stem = [IO.Path]::GetFileNameWithoutExtension($Src) -replace '\.[0-9a-f]{16}$', ''
+  $pattern = '^' + [regex]::Escape($stem) + '-([0-9]+)(?:\.[0-9a-f]{16})?\.webp$'
+  $items = @(Get-ChildItem -LiteralPath (Join-Path $root 'assets/studio') -File -Filter ($stem + '-*.webp') | Where-Object { $_.Name -match $pattern } | Sort-Object { [int]([regex]::Match($_.Name, $pattern).Groups[1].Value) })
   if (-not $items.Count) { return (Build-PreviewWebpSource $Src) }
-  $sources = @($items | ForEach-Object { '/assets/studio/' + $_.Name + ' ' + [regex]::Match($_.Name, '-([0-9]+)\.webp$').Groups[1].Value + 'w' }) -join ', '
+  $sources = @($items | ForEach-Object { '/assets/studio/' + $_.Name + ' ' + [regex]::Match($_.Name, $pattern).Groups[1].Value + 'w' }) -join ', '
   return '<source type="image/webp" srcset="' + (Html-Attr $sources) + '" sizes="(max-width:700px) calc(100vw - 36px), (max-width:1100px) 60vw, 760px"/>'
 }
 function Get-FoundryJoint([string]$Id, [string]$Instance) {
@@ -59,8 +60,24 @@ function Complete-FoundryPresentation([string]$Html, [string]$Name, [string]$Pag
       $links += '<link rel="stylesheet" href="/' + $asset + '?v=' + $v + '"/>' + "`n"
     }
   }
+  # The largest first-screen paint is a texture that the browser otherwise finds only after the CSS arrives
+  # (live audit 2026-11-24, P-01/P-03): Home's titanium hero field, and on other routes the black-oxide head plate.
+  # Preload exactly the image-set the CSS paints (same URLs and densities), so nothing is fetched twice.
+  # Support's first paint is its stainless room, so it gets no oxide preload. Forced colours paints no texture, so
+  # the preload is limited to (forced-colors: none).
+  $preload = ''
+  if ($Name -eq 'index.html') {
+    $preload = '<link rel="preload" as="image" media="(forced-colors: none)" imagesrcset="/assets/round3/ti-field-640.webp 1x, /assets/round3/ti-field-1280.webp 2x" fetchpriority="high"/>' + "`n"
+  } elseif ($Page -ne 'support') {
+    $preload = '<link rel="preload" as="image" media="(forced-colors: none)" imagesrcset="/assets/round3/oxide-field-512.webp 1x, /assets/round3/oxide-field-1024.webp 2x" fetchpriority="high"/>' + "`n"
+  }
   $nv = (Get-FileHash (Join-Path $root 'foundry-navigation.js') -Algorithm SHA256).Hash.Substring(0,12).ToLowerInvariant()
-  $html = $html.Replace('</head>', $links + '<script src="/foundry-navigation.js?v=' + $nv + '"></script>' + "`n</head>")
+  $html = $html.Replace('</head>', $preload + $links + '<script defer src="/foundry-navigation.js?v=' + $nv + '"></script>' + "`n</head>")
+  # A PNG product mark shown at about 30 px uses its 64 px sibling when one exists (P-07: Lights Out's 512 px icon).
+  $html = [regex]::Replace($html, '(<img class="product-module-mark" src=")(/assets/[A-Za-z0-9_./-]+)-512\.png"', [System.Text.RegularExpressions.MatchEvaluator]{param($m)
+    $small = $m.Groups[2].Value + '-64.png'
+    if ([IO.File]::Exists((Join-Path $root $small.TrimStart('/')))) { $m.Groups[1].Value + $small + '"' } else { $m.Value }
+  })
   $html = $html.Replace('<!-- @foundry-doors -->', (Build-FoundryDoors))
   if ($Page -eq 'software') {
     foreach ($m in ($productRegistry | Where-Object {$_.visibility -eq 'visible'})) {

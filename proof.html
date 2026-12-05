@@ -20,6 +20,7 @@
 
   <link rel="stylesheet" href="/styles.css" />
 <link rel="stylesheet" href="/studio.css">
+<link href="/brand/PF_HEADER_MARK.svg" rel="icon" type="image/svg+xml"/><link href="/brand/PF_HEADER_TOUCH.png" rel="apple-touch-icon"/>
 </head>
 <body class="studio secondary-page pf-room-proof">
   <!-- @page receipts -->
@@ -60,15 +61,6 @@
   </main>
 
   <!-- @include footer -->
-  <script>
-    function openLinkedReceipt() {
-      const id = location.hash.slice(1);
-      const card = document.getElementById(id);
-      if (card?.classList.contains('receipt-card')) card.querySelector('.receipt-details').open = true;
-    }
-    openLinkedReceipt();
-    addEventListener('hashchange', openLinkedReceipt);
-  </script>
   <script src="/site.js" defer></script>
 </body>
 </html>

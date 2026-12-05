@@ -456,7 +456,7 @@ body.studio.pf-room-support .support-hero::after{inset:0 -20px;border:0 solid;bo
 @media (min-width:701px){
  .pf-room-support .support-section{padding:45px 0}
  .pf-room-support .support-section:not(#help-safety,#products)>.section-heading{margin-bottom:0}
- .pf-room-support .support-section:not(#products,#report)>.section-heading{position:sticky;top:24px;align-self:start}
+ .pf-room-support .support-section:not(#products,#report,#help-safety)>.section-heading{position:sticky;top:24px;align-self:start}
  .pf-room-support #products{display:block}
  .pf-room-support #products .section-heading{max-width:none;display:grid;grid-template-columns:.9fr 1.1fr;column-gap:80px;margin-bottom:30px}
  .pf-room-support #products .section-heading>.kicker{grid-column:1/-1}

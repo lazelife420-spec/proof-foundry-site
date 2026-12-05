@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
 
-const root = 'C:/Users/KickA/pf-v5-continuity';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const outputDir = path.join(root, 'review', 'CONTINUITY_CAPTURES');
 fs.mkdirSync(outputDir, { recursive: true });

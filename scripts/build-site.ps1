@@ -826,7 +826,7 @@ function Test-PublicUrlSafe($url, $what) {
   if ($url -match '^/') { return }
   if ($url -match '^https://') {
     $h = ([uri]$url).Host
-    if ($h -match '^(localhost|127\.|0\.0\.0\.0|\[?::1\]?$|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)' -or $h -match '^(::1|0:0:0:0:0:0:0:1)$') {
+    if ($h -match '^(localhost|127\.|0\.0\.0\.0|\[?::1\]?$|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|f[cd][0-9a-f]{0,2}:|fe[89ab][0-9a-f]{0,2}:|::ffff:|0:0:0:0:0:ffff:)' -or $h -match '^(::1|0:0:0:0:0:0:0:1)$') {
       throw "$what`: unsafe host in public URL state: $url"
     }
     return
@@ -1304,7 +1304,7 @@ function Render-ProductCard($p, $cardTemplate, [bool]$catalogMode = $false) {
     if ($module.card.mediaAlt) { $t['cardImageAlt'] = [string]$module.card.mediaAlt }
     if ($module.brand.name) { $t['homeName'] = [string]$module.brand.name }
   }
-  if ($module.brand.mark) { $t['markSvg'] = '<img class="card-product-mark" src="' + (Html-Attr $module.brand.mark) + '" alt="" aria-hidden="true"/>' }
+  if ($module.brand.mark) { $t['markSvg'] = '<img class="card-product-mark" src="' + (Html-Attr $module.brand.mark) + '" alt="" aria-hidden="true" width="42" height="42"/>' }
   if ($module.theme.accent) {
     $themeParts=@('--product-accent:' + [string]$module.theme.accent)
     if ($module.theme.accentSecondary) { $themeParts += '--product-accent-2:' + [string]$module.theme.accentSecondary }
@@ -2835,7 +2835,7 @@ function Render-StructuredSection($section) {
 function Render-ModuleHero($module, $product) {
   $hero = $module.hero
   $variant = if ($hero.variant) { [string]$hero.variant } else { 'split' }
-  $mark = if ($module.brand.mark) { "<img class=`"product-module-mark`" src=`"$(Html-Attr $module.brand.mark)`" alt=`"`"/>" } else { '' }
+  $mark = if ($module.brand.mark) { "<img class=`"product-module-mark`" src=`"$(Html-Attr $module.brand.mark)`" alt=`"`" width=`"30`" height=`"30`"/>" } else { '' }
   $brandName = if ($module.brand.name) { [string]$module.brand.name } else { [string]$product.name }
   $emphasis = if ($hero.emphasis) { "<em>$(Html-Text $hero.emphasis)</em>" } else { '' }
   $headline = Html-Text $hero.headline
@@ -3171,6 +3171,14 @@ function Process-Template($srcPath, $srcName, [string]$OverrideHtml) {
 
   if ($srcName -eq 'software.html' -and $script:portfolioReviewSlots) {
     $directoryMarkup = [string]$script:portfolioReviewSlots.directory
+    # Give directory art the same WebP treatment every other preview picture has:
+    # wrap the <img> in a <picture> when a .webp sibling of the PNG exists.
+    $directoryMarkup = [regex]::Replace($directoryMarkup, '(<figure class="directory-art">)<img\b([^>]*?)\bsrc="(/assets/[A-Za-z0-9_./-]+\.png)"([^>]*?)/?>(</figure>)', [System.Text.RegularExpressions.MatchEvaluator]{param($m)
+      $webp = $m.Groups[3].Value -replace '\.png$', '.webp'
+      if ([IO.File]::Exists((Join-Path $root $webp.TrimStart('/')))) {
+        $m.Groups[1].Value + '<picture class="pf-preview-picture"><source type="image/webp" srcset="' + $webp + '"/><img' + $m.Groups[2].Value + 'src="' + $m.Groups[3].Value + '"' + $m.Groups[4].Value + '/></picture>' + $m.Groups[5].Value
+      } else { $m.Value }
+    })
     # Editorial inclusion cannot publish a registry-hidden module or a missing route.
     $visibleDirectoryModules = @($productRegistry | Where-Object { $_.visibility -eq 'visible' } | ForEach-Object { $_.id })
     foreach ($hiddenModule in @(Get-ChildItem -LiteralPath $script:productsDir -Directory | Where-Object { $_.Name -notin $visibleDirectoryModules })) {
@@ -3199,9 +3207,6 @@ function Process-Template($srcPath, $srcName, [string]$OverrideHtml) {
     $worldVersion = (Get-FileHash $worldCssPath -Algorithm SHA256).Hash.Substring(0,12).ToLowerInvariant()
     $worldLink = "<link href=`"/foundry-world.css?v=$worldVersion`" rel=`"stylesheet`"/>"
     $html = $html.Replace('</head>', "$worldLink`n</head>")
-    $ledgerSiteVersion = (Get-FileHash (Join-Path $root 'pf-site-ledger.css') -Algorithm SHA256).Hash.Substring(0,12).ToLowerInvariant()
-    $ledgerSiteLink = "<link href=`"/pf-site-ledger.css?v=$ledgerSiteVersion`" rel=`"stylesheet`"/>"
-    $html = $html.Replace('</head>', "$ledgerSiteLink`n</head>")
   }
 
   # Extract @page id
@@ -3547,7 +3552,6 @@ foreach ($v3Asset in @('foundry-connections.css','foundry-navigation.js','produc
 # ─────────────────────────────────────────────────────────────────────────────
 Copy-Item (Join-Path $root 'styles.css')     $publicDir -Force
 Copy-Item (Join-Path $root 'pf-home-ledger.css') $publicDir -Force
-Copy-Item (Join-Path $root 'pf-site-ledger.css') $publicDir -Force
 Copy-Item (Join-Path $root 'pf-foundry-system.css') $publicDir -Force
 Copy-Item (Join-Path $root 'studio.css')     $publicDir -Force
 Copy-Item (Join-Path $root 'experience.css') $publicDir -Force
@@ -3555,10 +3559,9 @@ Copy-Item (Join-Path $root 'signature.css')  $publicDir -Force
 Copy-Item (Join-Path $root 'product-page.css') $publicDir -Force
 Copy-Item (Join-Path $root 'foundry-world.css') $publicDir -Force
 Copy-Item (Join-Path $root 'experience.js') $publicDir -Force
-if (Test-Path (Join-Path $root 'h9-homepage.css')) { Copy-Item (Join-Path $root 'h9-homepage.css') $publicDir -Force }
+# h9-homepage.css/.js and h9-software.js ship no referenced payload: no page or
+# checker loads them. h9-software.css stays — the software directory links it.
 if (Test-Path (Join-Path $root 'h9-software.css')) { Copy-Item (Join-Path $root 'h9-software.css') $publicDir -Force }
-if (Test-Path (Join-Path $root 'h9-homepage.js'))  { Copy-Item (Join-Path $root 'h9-homepage.js')  $publicDir -Force }
-if (Test-Path (Join-Path $root 'h9-software.js'))  { Copy-Item (Join-Path $root 'h9-software.js')  $publicDir -Force }
 if (Test-Path (Join-Path $root 'truth-files.css')) { Copy-Item (Join-Path $root 'truth-files.css') $publicDir -Force }
 if (Test-Path (Join-Path $root 'site.js'))   { Copy-Item (Join-Path $root 'site.js') $publicDir -Force }
 # Homepage inspector. pf-truth-receipt.js holds no release values; it validates
@@ -3756,23 +3759,29 @@ if (Test-Path (Join-Path $root 'reports/deploy-receipts')) {
 # ─────────────────────────────────────────────────────────────────────────────
 # Generate _headers
 #
-# Cache-policy contract (2026-09-10): the former /assets/* and /brand/* rules
-# shipped a one-year `immutable` contract for stable, human-readable filenames
-# that are NOT content-fingerprinted. Replacing such a file could not propagate
-# to any browser that had cached it (the 2026-09-10 stale-screenshot incident),
-# so mutable names must never carry `immutable`. Zero fingerprinted asset
-# filenames ship today, so no `immutable` rule is warranted at all: every
-# asset revalidates, and replaced bytes propagate on the next fetch. If a
-# content-fingerprinting convention is ever introduced, give ONLY that
-# fingerprinted subset a long `immutable` rule and leave every mutable stable
-# name on the revalidation policy below.
+# Cache-policy contract (2026-09-10): stable, human-readable filenames that are
+# NOT content-fingerprinted must never carry `immutable` (the 2026-09-10
+# stale-screenshot incident). Content-fingerprinted filenames (a `.<16-hex>.`
+# segment produced by the responsive-image pipeline) are byte-stable by
+# construction and DO get a long immutable rule, emitted per file below so the
+# rule can never drift onto a mutable name.
 # ─────────────────────────────────────────────────────────────────────────────
 # Route rules derive from the registry + literal dir routes — no product list.
 $headerRoutes = @(foreach ($r in ($dirRoutes + @($productRegistry | Where-Object { $_.visibility -eq 'visible' } | ForEach-Object { $_.id }))) { "/$r/`n  Cache-Control: no-cache, must-revalidate" })
+$fingerprintedAssets = @(
+  Get-ChildItem (Join-Path $publicDir 'assets'), (Join-Path $publicDir 'brand') -Recurse -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -match '\.[0-9a-f]{16}\.' } |
+    ForEach-Object { '/' + $_.FullName.Substring($publicDir.Length).TrimStart('\/') -replace '\\', '/' } |
+    Sort-Object)
+$immutableRules = @(foreach ($f in $fingerprintedAssets) { "$f`n  Cache-Control: public, max-age=31536000, immutable" })
 $headersContent = @"
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /*.html
   Cache-Control: no-cache, must-revalidate
@@ -3797,6 +3806,8 @@ $($headerRoutes -join "`n")
 
 /brand/*
   Cache-Control: public, max-age=0, must-revalidate
+
+$($immutableRules -join "`n")
 "@
 # utf8NoBOM explicitly: a BOM at the start of _headers would be read as part of the
 # first rule and silently void it. PowerShell 7's -Encoding UTF8 is already BOM-less,

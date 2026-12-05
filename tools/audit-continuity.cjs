@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const publicDir = 'C:/Users/KickA/pf-v5-continuity/public';
+const publicDir = path.resolve(__dirname, '../public');
 
 function getHtmlFiles(dir) {
   let files = [];

@@ -415,6 +415,13 @@
     display:block;
     margin-top:8px
   }
+  .tf-record-list .tf-rec-label {
+    display:block
+  }
+  .tf-record-list>li>:not(.tf-rec-label) {
+    display:block;
+    margin-top:8px
+  }
   .tf-facts {
     display:block
   }

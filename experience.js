@@ -79,9 +79,10 @@ if (theater) {
   }));
 }
 $$('[data-tour]').forEach(tour => {
-  const steps = products[tour.dataset.tour].tour;
+  const steps = products[tour.dataset.tour]?.tour || [];
   $$('[data-tour-step]', tour).forEach(button => button.addEventListener('click', () => {
     const step = steps[Number(button.dataset.tourStep)];
+    if (!step) return;
     changeScreen($('.tour-screen', tour), step.image, () => {
       $('[data-tour-caption]', tour).textContent = step.description;
       $$('[data-tour-step]', tour).forEach(b => b.setAttribute('aria-pressed', String(b === button)));

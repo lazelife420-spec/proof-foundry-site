@@ -33,7 +33,9 @@ function assertPublicUrl(url, what) {
   if (/^https:\/\//i.test(url)) {
     let host;
     try { host = new URL(url).hostname; } catch { throw new Error(`${what}: malformed public URL state: ${url}`); }
-    if (/^(localhost|127\.|0\.0\.0\.0|::1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(host)
+    // URL.hostname strips brackets and compresses IPv6; block loopback, private
+    // v4, mapped-v4 (::ffff:), ULA (fc00::/7 → fc*,fd*) and link-local (fe80::/10).
+    if (/^(localhost|127\.|0\.0\.0\.0|::1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|f[cd][0-9a-f]{0,2}:|fe[89ab][0-9a-f]{0,2}:|::ffff:|0:0:0:0:0:ffff:)/i.test(host)
         || host === '::1' || host === '0:0:0:0:0:0:0:1' || host === '[::1]') {
       throw new Error(`${what}: unsafe host in public URL state: ${url}`);
     }
@@ -180,7 +182,13 @@ function productTokens(p, cfg, module) {
   t.cardCta = (p.presentation && p.presentation.cardCta) || p.cta || '';
   t.platform = platformLabel(p);
   t.summary = p.summary; t.cardSummary = !isBlank(p.cardSummary) ? p.cardSummary : p.summary;
-  t.markSvg = p.markSvg || ''; t.cta = p.cta; t.distType = p.distType; t.build = p.build;
+  // markSvg is markup by contract, but it is still state-supplied input: accept
+  // only a passive mark — no scripts, handlers, embedded objects or URI-bearing
+  // attrs (same rule the build applies to product logo.svg/wordmark.svg).
+  t.markSvg = (typeof p.markSvg === 'string' && p.markSvg.length <= 8192 &&
+    !/<\s*(script|foreignObject|iframe|object|embed|animate|set|style)\b|\son[a-z]+\s*=|(?:href|src|xlink:href)\s*=\s*[`"']\s*(?:https?:|\/\/|javascript:|data:|vbscript:|file:)/i.test(p.markSvg))
+    ? p.markSvg : '';
+  t.cta = p.cta; t.distType = p.distType; t.build = p.build;
   t.testStatus = testStatusLabel(p); t.testCount = p.testCount; t.proofStatus = p.proofStatus;
   t.lastVerified = (p.verification && p.verification.verifiedAt) || p.lastVerified;
   t.downloadUrl = p.downloadUrl; t.downloadLabel = p.downloadLabel;
@@ -523,21 +531,21 @@ async function fetchState(env, ctx, requestHost) {
 }
 
 // Static fallback: deploy-time state snapshot + static-rendered surfaces.
-async function staticState(env) {
-  const res = await env.ASSETS.fetch(new Request('https://assets/__h14/static-state.json'));
-  return res.json();
-}
-async function loadRegistry(env) {
-  const res = await env.ASSETS.fetch(new Request('https://assets/__h14/registry.json'));
-  return res.json();
-}
-async function loadModule(env, id) {
-  const res = await env.ASSETS.fetch(new Request(`https://assets/__h14/modules/${id}.json`));
+async function fetchJson(env, path) {
+  const res = await env.ASSETS.fetch(new Request(`https://assets${path}`));
   return res.ok ? res.json() : null;
 }
+async function staticState(env) {
+  return fetchJson(env, '/__h14/static-state.json');
+}
+async function loadRegistry(env) {
+  return fetchJson(env, '/__h14/registry.json');
+}
+async function loadModule(env, id) {
+  return fetchJson(env, `/__h14/modules/${id}.json`);
+}
 async function loadConfig(env) {
-  const res = await env.ASSETS.fetch(new Request('https://assets/__h14/site-config.json'));
-  return res.json();
+  return fetchJson(env, '/__h14/site-config.json');
 }
 async function loadText(env, path) {
   const res = await env.ASSETS.fetch(new Request(`https://assets${path}`));
@@ -643,7 +651,7 @@ export async function onRequest(context) {
   const ctx = {}; // per-request cache + coherence scope
 
   const cfg = await loadConfig(env).catch(() => null);
-  const registry = await loadRegistry(env).catch(() => []);
+  const registry = await loadRegistry(env).catch(() => null) ?? [];
   const visible = registry.filter(m => m.visibility === 'visible').sort((a, b) => a.order - b.order);
 
   // Resolve state once per request — catalog/page/truth share one revision.

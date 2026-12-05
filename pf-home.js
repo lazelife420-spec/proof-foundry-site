@@ -135,8 +135,12 @@ function initMark(dialog) {
   const title = detail.querySelector('[data-mark-title]');
   const body = detail.querySelector('[data-mark-body]');
   const loupe = detail.querySelector('.pf-loupe');
+  const loupeImg = figure.querySelector('img');
+  if (!count || !title || !body || !loupe || !loupeImg) return;
   const loupeImage = document.createElement('img');
-  loupeImage.src = figure.querySelector('img').getAttribute('src');
+  // The plaque is 1600 px (about 180 KB): fetch it when the dialog first opens, not on every visit.
+  const loupeSrc = loupeImg.getAttribute('src');
+  loupeImage.decoding = 'async';
   loupeImage.alt = '';
   loupeImage.setAttribute('aria-hidden', 'true');
   loupe.append(loupeImage);
@@ -185,6 +189,7 @@ function initMark(dialog) {
     items.push(item);
   });
   select(0);
+  return () => { if (!loupeImage.getAttribute('src')) loupeImage.src = loupeSrc; };
 }
 
 // ── Living metal ─────────────────────────────────────────────────────────────
@@ -504,6 +509,7 @@ function initReceipts(dialog, triggers) {
   const tabsHost = dialog.querySelector('[data-receipt-tabs]');
   const title = dialog.querySelector('#pf-receipt-title');
   const status = dialog.querySelector('[data-receipt-status]');
+  if (!panel || !tabsHost || !title || !status) return;
   // Receipt tabs are independent of homepage promotion. The existing snapshot
   // validation still resolves every requested identity before any record is shown.
   const ids = [...new Set([...(dialog.dataset.receiptProducts || '').split(/\s+/).filter(Boolean), ...triggers.map((t) => t.dataset.receiptOpen)])];
@@ -631,7 +637,7 @@ for (const img of document.images) if (decorative(img) && img.complete && img.cu
 // fetched when its stage is chosen and swapped in once decoded, so a part never blinks out on a first visit. Only the
 // layout on screen fetches; the other breakpoint's sprites stay lazy until it is shown.
 function initChainSprites(machine) {
-  const groups = [...machine.querySelectorAll('.r2-plates, .r2-car, .r2-car-m')].map(group => [...group.querySelectorAll('img')]);
+  const groups = [...machine.querySelectorAll('.r2-plates, .r2-car, .r2-car-m')].map(group => [...group.querySelectorAll('img')]).filter(images => images.length);
   const plates = groups.filter(images => images[0].parentElement.classList.contains('r2-plates'));
   const cars = groups.filter(images => !plates.includes(images));
   let active = -1, carShown = -1, timer = 0;
@@ -661,6 +667,7 @@ function initProofChain() {
   const stages = [...machine.querySelectorAll('[data-stage]')];
   const buttons = stages.map(stage => stage.querySelector('.stage-btn'));
   const toggle = machine.querySelector('[data-mech-toggle]');
+  if (!stages.length || buttons.some(b => !b)) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   const descriptions = [
@@ -771,10 +778,10 @@ for (const dialog of document.querySelectorAll('dialog.pf-dialog')) wireDialog(d
 
 const markDialog = document.getElementById('pf-mark-dialog');
 if (markDialog) {
-  initMark(markDialog);
+  const loadLoupe = initMark(markDialog);
   document.querySelectorAll('[data-mark-open]').forEach((trigger) => {
     trigger.hidden = false;
-    trigger.addEventListener('click', () => openDialog(markDialog, trigger));
+    trigger.addEventListener('click', () => { if (loadLoupe) loadLoupe(); openDialog(markDialog, trigger); });
   });
 }
 

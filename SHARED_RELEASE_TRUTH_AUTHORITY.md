@@ -82,6 +82,19 @@ Production uploads the same artifact using pinned Wrangler 4.105.0 and
 `--no-bundle`. Uploads with an unknown outcome are inspected, never retried
 automatically.
 
+Runtime parity compares the truth index and the seven product records at the
+preview with live production (`scripts/verify-stage.cjs`). A release-fact
+publication, such as a product's new public version, cannot keep that parity
+by design, so its qualification receipt declares the records it changes in
+`intendedRuntimeChanges` (only the truth index and product records may be
+named). Stage verification reports each declared record as `INTENDED_CHANGE`
+with the production and preview semantic digests, and its served bytes are
+already checked against the sealed artifact. Production accepts the stage
+receipt only if the observed changes are exactly the declared ones: an
+undeclared difference, a declared record that did not change, or stage
+declarations that differ from the qualification all refuse publication.
+A receipt with no declaration keeps the original full-parity rule.
+
 Rollback is the c7d8a499 Proof Ledger production state, Cloudflare deployment
 `fbc586a2-2146-4db8-8052-0a074fc28276`. Its source and frozen generated artifact
 are preserved outside the checkout; a restoration upload can serve those
