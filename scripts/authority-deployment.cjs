@@ -7,6 +7,20 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true}).trim();
 function files(dir,prefix=''){return fs.readdirSync(path.join(dir,prefix),{withFileTypes:true}).flatMap(e=>{assert.ok(!e.isSymbolicLink(),'Artifact symlinks forbidden');return e.isDirectory()?files(dir,path.posix.join(prefix,e.name)):[path.posix.join(prefix,e.name)];}).sort();}
 function inventory(dir){return files(dir).map(file=>({file,sha256:sha(fs.readFileSync(path.join(dir,file)))}));}
+// The runtime records stage verification compares with live production.
+const RUNTIME_PATHS=['truth/index.json','truth/products/cache-vault.json','truth/products/cleanroom.json','truth/products/forgecast.json','truth/products/ghostlayer.json','truth/products/lights-out.json','truth/products/proofshot.json','truth/products/reality-gate.json'];
+// A release-fact publication (e.g. a product's new public version) must differ
+// from production in exactly the records it names. The qualification receipt
+// declares them up front; every undeclared record must still keep production
+// semantics, and every declared one must actually change. Absent = none.
+function declaredRuntimeChanges(receipt){
+  const declared=receipt.intendedRuntimeChanges;
+  if(declared===undefined)return [];
+  assert.ok(Array.isArray(declared)&&declared.length>0,'Declared runtime changes must be a non-empty list');
+  assert.equal(new Set(declared).size,declared.length,'Declared runtime changes must be unique');
+  assert.ok(declared.every(p=>RUNTIME_PATHS.includes(p)),'Only the truth index and product records can be declared as changed');
+  return [...declared].sort();
+}
 function validateReceipt(receipt,identity,actual){
   assert.equal(receipt.disposition,'PASS','Qualified candidate required');
   assert.equal(receipt.candidateCommit,identity.commit,'Candidate commit mismatch');
@@ -24,6 +38,7 @@ function validateReceipt(receipt,identity,actual){
   assert.ok(actual.some(row=>row.file==='_worker.js'),'Sealed Pages function bundle required');
   assert.ok(actual.some(row=>row.file==='_routes.json'),'Sealed function routing required');
   assert.ok(actual.some(row=>row.file==='truth/v2/index.json'),'Rich v2 projection required');
+  declaredRuntimeChanges(receipt);
   return true;
 }
 function validateStage(stage,qualification){
@@ -37,7 +52,10 @@ function validateStage(stage,qualification){
   // they cannot be fetched as public static assets through that route.
   assert.deepEqual(stage.served,qualification.hashes.filter(r=>!r.file.startsWith('__h14/')&&!['_worker.js','_routes.json','_headers','_redirects'].includes(r.file)),'Every public candidate byte must have been verified');
   assert.equal(stage.runtime.length,8,'Seven actual runtime product records and index required');
-  assert.ok(stage.runtime.every(r=>r.parity==='PASS'),'Every runtime record must retain baseline semantics');
+  const declared=declaredRuntimeChanges(qualification);
+  assert.deepEqual([...(stage.intendedRuntimeChanges||[])].sort(),declared,'Stage must verify exactly the qualified declared changes');
+  assert.ok(stage.runtime.every(r=>r.parity==='PASS'||(r.parity==='INTENDED_CHANGE'&&declared.includes(r.path))),'Every runtime record must retain baseline semantics unless its change was declared');
+  assert.deepEqual(stage.runtime.filter(r=>r.parity==='INTENDED_CHANGE').map(r=>r.path).sort(),declared,'Every declared change must be observed exactly once on the preview');
   assert.equal(stage.runtimeParity,'PASS','Existing Pages runtime parity required');
 }
 function load(artifact,receiptFile){
@@ -51,6 +69,8 @@ function deploy(mode,artifact,receiptFile,stageFile){
   assert.ok(['stage','production'].includes(mode),'Explicit stage or production action required');
   const receipt=load(artifact,receiptFile);
   if(mode==='production')validateStage(JSON.parse(fs.readFileSync(stageFile,'utf8')),receipt);
+  const declared=declaredRuntimeChanges(receipt);
+  console.log('Declared runtime changes: '+(declared.length?declared.join(', '):'none'));
   const branch=mode==='stage'?'pf-release-truth-authority-preview':'main';
   const cli=path.join(root,'node_modules/wrangler/bin/wrangler.js');
   assert.equal(JSON.parse(fs.readFileSync(path.join(root,'node_modules/wrangler/package.json'))).version,'4.105.0','Pinned Wrangler required');
@@ -61,4 +81,4 @@ function deploy(mode,artifact,receiptFile,stageFile){
   if(result.status!==0)throw new Error('Upload outcome requires inspection; do not automatically retry a publication.');
 }
 if(require.main===module){try{deploy(...process.argv.slice(2));}catch(error){console.error(error.message);process.exitCode=2;}}
-module.exports={inventory,validateReceipt,validateStage,load,deploy,sha};
+module.exports={inventory,validateReceipt,validateStage,load,deploy,sha,RUNTIME_PATHS,declaredRuntimeChanges};
