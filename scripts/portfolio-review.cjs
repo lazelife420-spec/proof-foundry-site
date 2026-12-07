@@ -9,7 +9,7 @@ if (process.argv.length!==2 && !verifyOnly) throw new Error('Only the bounded ge
 const root = path.resolve(__dirname, '..');
 const bytes = fs.readFileSync(path.join(root, 'portfolio-review.json'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
-if (sha(bytes) !== 'e7881a912abbe8ec7210e14b221cf19c459bba4389a26e57f2b29e4e052861ce') throw new Error('Reviewed discovery input changed');
+if (sha(bytes) !== '1e0ad98f5bcc9089fb0b66e9d5fdad1c38062fb277fdac681392f9aaa63fbd4d') throw new Error('Reviewed discovery input changed');
 const model = JSON.parse(bytes);
 if (sha(fs.readFileSync(path.join(root, 'release-truth.json'))) !== model.websiteReleaseTruthSha256)
   throw new Error('Website release authority drift; do not reconcile automatically');
