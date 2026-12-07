@@ -3,7 +3,7 @@
   "reviewOnly": true,
   "activation": "NOT_AUTHORIZED",
   "registerSha256": "29efa3120b7c2ea04b5ec21098f71a2e91c4a8dbb91605fa150421c75a6d7b85",
-  "websiteReleaseTruthSha256": "41b5b19920ef38bcf4cf69edd92a332b5885490122cc4431a7c3ed7cfb028823",
+  "websiteReleaseTruthSha256": "700983fe57e6c5c85e56e65bab4e78d2fc915d8039b43b17988ca9b3d233facb",
   "appReferenceCommit": "1982486667749ebc6310e77738a0626e960e2690",
   "evidenceIds": [
     "PF-INDEX-20261101",
@@ -123,7 +123,7 @@
         {
           "id": "windows-public",
           "platform": "Windows",
-          "version": "11.5.1",
+          "version": "11.5.2",
           "availability": "PUBLISHED_METADATA_ONLY_NO_BINARY_FETCH",
           "observedAt": "2026-11-01T03:00:43.709Z",
           "evidenceIds": [
@@ -132,13 +132,13 @@
           ],
           "artifacts": [
             {
-              "filename": "Lights-Out-Portable-v11.5.1-win-x64.zip",
-              "sha256": "33393af260b5421a31a52a830aee109e6b4b62260270fc658e4faddedf1f6176",
+              "filename": "Lights-Out-Portable-v11.5.2-win-x64.zip",
+              "sha256": "39c44d952fe07dcad79221f032513a7e72b925e0842c60de2bfc83ba3451bf36",
               "hashProvenance": "PUBLISHED_DIGEST_NOT_INDEPENDENTLY_REHASHED"
             },
             {
-              "filename": "Lights-Out-Setup-v11.5.1.exe",
-              "sha256": "0795ea86406bd2a048caeae01fc9dfccbfa935ebb164e69d2bd27d8abb17777a",
+              "filename": "Lights-Out-Setup-v11.5.2.exe",
+              "sha256": "f7eaf532cb613ff9d6c1755a3617c6b08f779157861e59438a5f8c3682e41a2c",
               "hashProvenance": "PUBLISHED_DIGEST_NOT_INDEPENDENTLY_REHASHED"
             }
           ]

@@ -29,8 +29,8 @@ function fixture() {
 test('website authority uses the remotely preserved seven-product model and exact website projection', () => {
   const result = readAuthoredInputs();
   assert.equal(result.manifest.products.length, 7);
-  assert.equal(result.projection.modelSha256, '7b5b7db5a6a61268cba320f06505123e5f9bbca3b239fe414e2a37afc092f4e5');
-  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), 'fdda039ad0cd257326647cda61a320d5f8590b6054977f54dc404271afcb19e4');
+  assert.equal(result.projection.modelSha256, 'c242eaabed44a866e10cbf58b5e8f16a925b5910707e2b22da3b83db2778d6de');
+  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), '27fb9d4fa995b47b28b48ab777c6c359b2dc7e6da3d74ef245981e25a9d0bdf6');
   assert.equal(result.provenance.mode, 'WEBSITE_SOURCE_AUTHORITY');
   assert.equal(result.provenance.foundationAuthorityScope, 'HISTORICAL_RECONCILIATION_SNAPSHOT');
 });
@@ -57,7 +57,7 @@ test('Cleanroom candidate remains separate from its public artifact and reported
 });
 test('Lights Out public companion and built-only companion never collapse into one channel', () => {
   const compiled = compile(model, presentation), p = product(compiled.manifest, 'lights-out');
-  assert.equal(p.release.publicVersion, '11.5.1'); assert.equal(p.release.companionPublicVersion, '11.1.1');
+  assert.equal(p.release.publicVersion, '11.5.2'); assert.equal(p.release.companionPublicVersion, '11.1.1');
   assert.equal(p.companionVersion, '11.2.0');
   const c = product(compiled.projection, 'lights-out').channels;
   assert.equal(c.find(x => x.platform === 'android' && x.track === 'BUILT').publicationState, 'BUILT_NOT_PUBLIC');
