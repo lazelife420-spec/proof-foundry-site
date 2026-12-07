@@ -536,11 +536,11 @@
         "qualificationState": "REPORTED_BY_AUTHORED_SOURCE",
         "scope": "PRIMARY_RELEASE",
         "platform": "windows",
-        "version": "11.5.2",
+        "version": "11.6.0",
         "report": {
           "status": "VERIFIED",
-          "verifiedAt": "2026-12-06",
-          "checkedAt": "2026-12-06",
+          "verifiedAt": "2026-12-07",
+          "checkedAt": "2026-12-07",
           "downloadAvailability": "VERIFIED",
           "verificationType": [
             "ARTIFACT_HASH_PUBLISHED",
@@ -554,7 +554,7 @@
         "tests": [
           {
             "label": "Installer and portable file match",
-            "result": "1424/1424"
+            "result": "1432/1432"
           },
           {
             "label": "Installed settings layout checks",
@@ -563,8 +563,8 @@
         ],
         "evidence": [
           {
-            "label": "v11.5.2 release qualification evidence and limits (GitHub)",
-            "url": "https://github.com/lazelife420-spec/Lights-out/blob/b3a40a5c1a9787cb549b0e7dddf0ba675cb5fc43/docs/RELEASE_QUALIFICATION_11.5.2.md"
+            "label": "v11.6.0 GitHub release: build manifest, Windows verification record and checksums",
+            "url": "https://github.com/lazelife420-spec/Lights-out/releases/tag/v11.6.0"
           },
           {
             "label": "Historical Reality Gate receipts 342c11bc-d2d6-4918-8920-a495211ff69b + 6323d762-859a-4385-91d7-923cd1bc1610 (v11.1.3 final artifacts) and adff2359-3350-4d6d-9e04-74c295003c58 (v11.1.3 pre-publication); they qualify v11.1.3 only, not v11.2.0",
@@ -574,9 +574,9 @@
         "limitations": [
           "These are unsigned Windows builds — not Authenticode code-signed.",
           "The standalone Android app is in testing and is not part of this download; the public Android companion remains v11.1.1.",
-          "Smart-light control was exercised on one real WiZ bulb (for a released version most recently v11.5.0; not repeated for v11.5.1 or v11.5.2) and on simulated WiZ, Hue and webhook devices; multi-bulb rooms, real Hue bridges and overnight runs are not established.",
+          "Smart-light control was exercised on simulated WiZ, Hue and webhook devices. Before release, v11.6.0's light-control code (direct control, scenes and light rules) was also run against one real WiZ bulb from source, not through the released app (11 of 11 checks, 2026-12-06); the last released app checked on a real bulb was v11.5.0. Multi-bulb rooms, real Hue bridges and overnight runs are not established.",
           "Physical sleep, hibernate, shutdown and resume are not established by automated tests.",
-          "No Reality Gate receipt is published for v11.5.2; its public qualification record is the release's own published build manifest and Windows verification file — first-party evidence, not an independent certification."
+          "No Reality Gate receipt is published for v11.6.0; its public qualification record is the release's own published build manifest and Windows verification file — first-party evidence, not an independent certification."
         ],
         "evidenceIds": [
           "shipped-site-manifest"
@@ -587,27 +587,27 @@
           "id": "windows-public",
           "platform": "windows",
           "track": "PUBLIC",
-          "version": "11.5.2",
+          "version": "11.6.0",
           "publicationState": "PUBLIC_RELEASE",
-          "publishedAt": "2026-12-06",
-          "sourceCommit": "4db94d211465b378782fb902a0e048a286ae0718",
+          "publishedAt": "2026-12-07",
+          "sourceCommit": "6400112489989bf4299aead4faf817f10d0d77ba",
           "artifacts": [
             {
-              "filename": "Lights-Out-Portable-v11.5.2-win-x64.zip",
-              "sizeBytes": 154634141,
-              "sha256": "39c44d952fe07dcad79221f032513a7e72b925e0842c60de2bfc83ba3451bf36",
-              "downloadUrl": "https://downloads.theprooffoundry.com/lights-out/v11.5.2/Lights-Out-Portable-v11.5.2-win-x64.zip",
-              "sha256Url": "https://downloads.theprooffoundry.com/lights-out/v11.5.2/SHA256SUMS.txt",
+              "filename": "Lights-Out-Portable-v11.6.0-win-x64.zip",
+              "sizeBytes": 154700810,
+              "sha256": "fe976c44e6e0c48d4ca6521fbe0b97d7649b624d221e374205f2f1b9ba11e0cf",
+              "downloadUrl": "https://downloads.theprooffoundry.com/lights-out/v11.6.0/Lights-Out-Portable-v11.6.0-win-x64.zip",
+              "sha256Url": "https://downloads.theprooffoundry.com/lights-out/v11.6.0/SHA256SUMS.txt",
               "signingStatus": "UNSIGNED",
               "distributionType": "Portable ZIP (unsigned)",
               "sourcePlatform": "Windows"
             },
             {
-              "filename": "Lights-Out-Setup-v11.5.2.exe",
-              "sizeBytes": 110729285,
-              "sha256": "f7eaf532cb613ff9d6c1755a3617c6b08f779157861e59438a5f8c3682e41a2c",
-              "downloadUrl": "https://downloads.theprooffoundry.com/lights-out/v11.5.2/Lights-Out-Setup-v11.5.2.exe",
-              "sha256Url": "https://downloads.theprooffoundry.com/lights-out/v11.5.2/SHA256SUMS.txt",
+              "filename": "Lights-Out-Setup-v11.6.0.exe",
+              "sizeBytes": 110782940,
+              "sha256": "9b3d8dc2897b67a0d3e94f161f81ec915ecc706765cf44281e518a74f44054e3",
+              "downloadUrl": "https://downloads.theprooffoundry.com/lights-out/v11.6.0/Lights-Out-Setup-v11.6.0.exe",
+              "sha256Url": "https://downloads.theprooffoundry.com/lights-out/v11.6.0/SHA256SUMS.txt",
               "signingStatus": "UNSIGNED",
               "distributionType": "Windows installer EXE (unsigned)",
               "sourcePlatform": "Windows"
