@@ -2590,7 +2590,7 @@ $KnownStructuredRenderers = @('outcomes','features','how','onboard','guided-tour
 $KnownHeroVariants = @('split','centered','cinematic','console','device','immersive')
 $KnownLifecycles = @('draft','preview','public-eligible')
 $KnownAtmospheres = @('archive','night','control-room','weather','carbon','memory','clean','foundry','none')
-$ReservedRoutes = @('/','/software/','/truth/','/truth-files/','/proof/','/proof-standard/','/support/','/roadmap/','/api/','/assets/','/brand/','/reports/','/about/','/founders/','/404','/sitemap.xml','/robots.txt','/_redirects','/_headers','/.well-known/')
+$ReservedRoutes = @('/','/software/','/truth/','/truth-files/','/proof/','/proof-standard/','/support/','/roadmap/','/api/','/assets/','/brand/','/reports/','/about/','/founders/','/pricing/','/terms/','/privacy/','/refund/','/404','/sitemap.xml','/robots.txt','/_redirects','/_headers','/.well-known/')
 
 function Get-ProductRegistry {
   # Discovers products/*/module.json; returns ordered, validated module list.
@@ -3014,7 +3014,7 @@ $canonicalTag
 
 # Map: source file  ->  output path under public/
 # Product routes come from the registry; non-product routes stay literal.
-$dirRoutes = @('founders','proof','roadmap','support','about','proof-standard','software','truth','truth-files')
+$dirRoutes = @('founders','proof','roadmap','support','about','proof-standard','software','truth','truth-files','pricing','terms','privacy','refund')
 $rootFiles = @('index.html','404.html')
 
 # Pre-compute latest site verification so templates can inject it
@@ -3780,8 +3780,8 @@ $headersContent = @"
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://buy.paddle.com"), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; img-src 'self' data: https://cdn.paddle.com; font-src 'self'; connect-src 'self'; frame-src https://buy.paddle.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /*.html
   Cache-Control: no-cache, must-revalidate
