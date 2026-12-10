@@ -169,7 +169,7 @@ $rgM = @($manifest.products | Where-Object { $_.id -eq 'reality-gate' } | Select
 $rgStatement = ([string]$rgM.statusStatement -replace '\s+', ' ').Trim()
 Assert-Condition ($rgStatement -match 'was later withdrawn after a security packaging defect' -and $rgStatement -match 'No current public download is offered' -and $rgStatement -match 'does not authorize or certify a successor public release' -and $rgStatement -notmatch '(?i)withdrawn (on|in) ') 'Reality Gate status statement is the dateless withdrawn statement'
 $routeFiles = @(Get-ChildItem $publicDir -Recurse -Filter 'index.html' -File | Where-Object { $_.FullName -notmatch '[\\/]__h14[\\/]' }) + @(Get-Item (Join-Path $publicDir '404.html'))
-Assert-Condition ($routeFiles.Count -eq 25) "Reality Gate sweep covers all 25 public routes (found $($routeFiles.Count))"
+Assert-Condition ($routeFiles.Count -eq 29) "Reality Gate sweep covers all 29 public routes (found $($routeFiles.Count))"
 $k2Forbidden = @(
     'Keep GitHub, GitLab, or Forgejo',
     'Local-first developer continuity for the Git workflow you already use'
@@ -237,7 +237,7 @@ foreach ($product in @($manifest.products)) {
     }
   }
 }
-Assert-Condition ($siteRoutes.Count -eq 25 -and $withheldLinks.Count -eq 0) "no published route links a recorded file the site does not offer (found: $($withheldLinks -join ', '))"
+Assert-Condition ($siteRoutes.Count -eq 29 -and $withheldLinks.Count -eq 0) "no published route links a recorded file the site does not offer (found: $($withheldLinks -join ', '))"
 $loOnboarding = [regex]::Match($loHtml, '(?s)<dl class="onboarding-list">.*?</dl>').Value
 Assert-Condition ($loOnboarding -match 'download the portable ZIP' -and $loOnboarding -notmatch '(?i)installer|\bEXE\b|\bAPK\b|Android Settings') 'Lights Out install, update and uninstall describe only the portable ZIP the site offers'
 Assert-Condition ($loHtml -match 'Also listed in SHA256SUMS\.txt \(not offered here\)' -and $loHtml -match 'This site does not offer that file' -and $loHtml -match 'also lists an unsigned installer EXE that this site does not offer' -and $loHtml -notmatch '(?i)download the installer EXE|installer EXE or the portable ZIP|installer EXE and the portable ZIP are both') 'Lights Out names the installer EXE only as a listed file the site does not offer'

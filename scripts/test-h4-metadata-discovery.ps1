@@ -403,7 +403,7 @@ Assert-Condition ($robotsTxt -match 'Sitemap:\s*https://theprooffoundry\.com/sit
 
 # ── Legacy redirect coverage for every directory route (F6) ─────────────────
 $redirects = Get-Content (Join-Path $publicDir '_redirects') -Raw -Encoding UTF8
-$dirRoutes = @('reality-gate', 'forgecast', 'lights-out', 'cache-vault', 'cleanroom', 'ghostlayer', 'proofshot', 'founders', 'proof', 'roadmap', 'support', 'about', 'proof-standard', 'software', 'truth', 'truth-files')
+$dirRoutes = @('reality-gate', 'forgecast', 'lights-out', 'cache-vault', 'cleanroom', 'ghostlayer', 'proofshot', 'founders', 'proof', 'roadmap', 'support', 'about', 'proof-standard', 'software', 'truth', 'truth-files', 'pricing', 'terms', 'privacy', 'refund')
 foreach ($r in $dirRoutes) {
   $bare = [regex]::Escape("/$r") + '\s+/' + [regex]::Escape("$r/") + '\s+301'
   $html = [regex]::Escape("/$r.html") + '\s+/' + [regex]::Escape("$r/") + '\s+301'
@@ -424,7 +424,7 @@ foreach ($r in $dirRoutes) {
 
 # ── No unexpected routes or dependency additions ────────────────────────────
 $publicDirs = @(Get-ChildItem $publicDir -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | ForEach-Object { $_.Name } | Sort-Object)
-Assert-Condition (($publicDirs -join ',') -eq (($dirRoutes | Sort-Object) -join ',')) "routes: generated directory-route set is exactly the intended 16"
+Assert-Condition (($publicDirs -join ',') -eq (($dirRoutes | Sort-Object) -join ',')) "routes: generated directory-route set is exactly the intended 20"
 Assert-Condition ((git -C $root status --porcelain -- package.json package-lock.json) -eq $null) "deps: package manifests untouched by H4"
 # Product truth follows the candidate manifest. Production can intentionally
 # lag a qualified candidate; the generated public proof registry must bind to
