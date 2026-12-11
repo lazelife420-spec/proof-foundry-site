@@ -71,7 +71,7 @@
         },
         {
           "title": "Why does Windows show a warning?",
-          "body": "Cache Vault is not code-signed, so SmartScreen may say it is unrecognized. Verify the published SHA-256 first. If it matches, choose More info, check the file name, then Run anyway. If it does not match, do not run it."
+          "body": "Cache Vault is not code-signed, so Microsoft Defender SmartScreen may say the app is unrecognized. That is about the missing signature, not a scan of the file. Check the published SHA-256: a match proves you have the exact file we published, and the Truth File says what was tested. Whether to open it is your decision. If the checksum does not match, do not run it."
         },
         {
           "title": "What happens on first run?",
@@ -84,6 +84,10 @@
         {
           "title": "What data is captured?",
           "body": "Text, code, links and images you copy while Cache Vault is running. You can pause capture, delete entries or clear collections at any time."
+        },
+        {
+          "title": "Is my clipboard history encrypted?",
+          "body": "Not all of it. Your history is kept in an ordinary local database on your PC, so anyone who can sign in to your Windows account could read it. Clips Cache Vault recognizes as sensitive, such as keys, tokens, card numbers and one-time codes, are blocked by default. If you let one through, it is encrypted only while Vault Lock is on, and it expires after 10 minutes. Vault Lock itself hides your history behind a lock screen; it does not encrypt the database."
         },
         {
           "title": "How do exports work?",
