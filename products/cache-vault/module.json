@@ -71,7 +71,7 @@
         },
         {
           "title": "Why does Windows show a warning?",
-          "body": "Cache Vault is not code-signed, so Microsoft Defender SmartScreen may say the app is unrecognized. That is about the missing signature, not a scan of the file. Check the published SHA-256: a match proves you have the exact file we published, and the Truth File says what was tested. Whether to open it is your decision. If the checksum does not match, do not run it."
+          "body": "Cache Vault is not code-signed, so Microsoft Defender SmartScreen may say the app is unrecognized. That is about the missing signature, not a scan of the file. Check the published SHA-256: a match proves you have the exact file we published, and the Truth File says what was tested. Whether to open it is your decision. If the checksum does not match, do not run it. If Windows Smart App Control is on, it blocks unsigned apps it has not learned to trust and allows no exception for a single app, so Cache Vault will likely not open on that PC unless Smart App Control is turned off. Read Microsoft's Smart App Control FAQ before changing it."
         },
         {
           "title": "What happens on first run?",
