@@ -44,11 +44,11 @@
         "qualificationState": "REPORTED_BY_AUTHORED_SOURCE",
         "scope": "PRIMARY_RELEASE",
         "platform": "windows",
-        "version": "0.3.1",
+        "version": "1.0.0",
         "report": {
           "status": "VERIFIED",
-          "verifiedAt": "2026-10-01",
-          "checkedAt": "2026-10-01",
+          "verifiedAt": "2026-12-11",
+          "checkedAt": "2026-12-11",
           "downloadAvailability": "VERIFIED",
           "verificationType": [
             "ARTIFACT_HASH_PUBLISHED",
@@ -57,35 +57,47 @@
             "RUNTIME_VALIDATION",
             "PUBLIC_DOWNLOAD"
           ],
-          "receiptId": "20261001-release-eddbae7",
-          "receiptUrl": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/CACHEVAULT_V0.3.1_RELEASE_RECEIPT.json"
+          "receiptId": "20261211-release-70c1fc6",
+          "receiptUrl": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/CACHEVAULT_V1.0.0_RELEASE_RECEIPT.json"
         },
         "tests": [
           {
             "label": "Desktop tests · local release gate",
-            "result": "2120 passed · 1 skipped · 0 failed at release source eddbae7"
+            "result": "3344 passed · 38 skipped · 0 failed at release source 70c1fc6"
           },
           {
-            "label": "Android unit and phone-local smoke",
+            "label": "License end-to-end on the release exe",
+            "result": "22/22 with test licenses (no sale)"
+          },
+          {
+            "label": "Acceptance on the release exe",
+            "result": "22/22: clean first run, upgrade from v0.3.1 with clips kept, damaged-vault recovery, Quick Paste shortcut conflicts"
+          },
+          {
+            "label": "Rollback drill (local)",
+            "result": "v0.3.1 opened a vault upgraded by v1.0.0 with every clip; the pre-upgrade copy restored exactly (small test vault)"
+          },
+          {
+            "label": "Reality Gate governed run",
+            "result": "PENDING"
+          },
+          {
+            "label": "Android companion v0.3.1 (unchanged)",
             "result": "9/9 unit tests · 9/9 S23 Android 16 phone-local capture smoke on a debug build"
-          },
-          {
-            "label": "Hosted GitHub CI",
-            "result": "FAILED at eddbae7: two layout-mode tests and one window-geometry test in each Python 3.12 and 3.13 job"
           }
         ],
         "evidence": [
           {
             "label": "Download (Proof Foundry)",
-            "url": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/CacheVault-v0.3.1-windows.zip"
+            "url": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/CacheVault-v1.0.0-windows.zip"
           },
           {
             "label": "SHA256SUMS (Proof Foundry)",
-            "url": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/SHA256SUMS.txt"
+            "url": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/SHA256SUMS.txt"
           },
           {
             "label": "Release receipt (Proof Foundry)",
-            "url": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/CACHEVAULT_V0.3.1_RELEASE_RECEIPT.json"
+            "url": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/CACHEVAULT_V1.0.0_RELEASE_RECEIPT.json"
           },
           {
             "label": "Android companion APK (Proof Foundry)",
@@ -96,28 +108,27 @@
             "url": "https://downloads.theprooffoundry.com/cachevault/v0.3.1/SHA256SUMS.txt"
           },
           {
-            "label": "GitHub release (v0.3.1)",
+            "label": "GitHub release (v0.3.1, Android companion)",
             "url": "https://github.com/lazelife420-spec/CacheVault/releases/tag/v0.3.1"
-          },
-          {
-            "label": "Hosted CI at eddbae7 (failed)",
-            "url": "https://github.com/lazelife420-spec/CacheVault/actions/runs/36895226107"
-          },
-          {
-            "label": "Release workflow at eddbae7 (failed; package steps skipped)",
-            "url": "https://github.com/lazelife420-spec/CacheVault/actions/runs/36895229375"
           }
         ],
         "limitations": [
-          "The Windows build is not code-signed, so Windows SmartScreen may prompt on first launch.",
-          "Cache Vault v0.3.1 is the current public Windows release, served from Proof Foundry downloads; v0.3.0 (2026-09-30) is the previous public release.",
-          "Command Center is Phase 1 (Hotkey Actions) only.",
+          "The Windows build is not code-signed. Windows SmartScreen may warn on first launch, and Windows 11 Smart App Control may block it when enabled. No antivirus result is published: the SHA-256 and the release receipt are the proof that you have our exact file.",
+          "Cache Vault v1.0.0 is the current public Windows release, served from Proof Foundry downloads; v0.3.1 (2026-10-01) is the previous public release.",
+          "The Windows download is a portable app (CacheVault.exe and release notes in a ZIP). There is no installer and no automatic updater.",
+          "The v1.0.0 source (commit 70c1fc6) is not published on GitHub yet; the public repository ends at v0.3.1.",
+          "The local release gate passed 3344 / 38 skipped / 0 failed at 70c1fc6. Hosted CI was not run for this release.",
+          "No Reality Gate governed run is recorded for this release yet.",
+          "The history database is an ordinary local SQLite file and is not encrypted. Sensitive-looking clips are kept out of automatic capture by default; a sensitive clip saved by hand is encrypted only while Vault Lock is on, its content is cleared after 10 minutes, and its title (the first line, up to 80 characters) stays readable.",
+          "\"Permanently delete\" does not yet remove the item from the automatic daily backups (the last 5 are kept), the pre-upgrade copy, or backups set aside after damage.",
+          "Mobile Access (off by default) listens on port 8742 on all of the PC’s network connections, over TLS pinned by a QR code, with no internet relay. Use it on networks you trust.",
+          "Hotkey Actions is still Phase 1.",
+          "Founder checkout is not open yet.",
           "Checksum is not a code signature; the release-signed Android companion is a separate artifact with its own signing certificate (SHA-256 c2eb5c42a684326ceba1289e65e9690ed71daf770de64e2b83a42bce04026a2c).",
           "The public Android companion is v0.3.1, published on GitHub Releases and mirrored on Proof Foundry downloads.",
           "Android grants no application background clipboard access: the companion saves a copy made in another app only when you act on its notification or next open the app.",
           "The 9/9 physical-phone smoke used a debug-signed app. It establishes phone-local capture behavior on that build, not runtime behavior of the release-signed v0.3.1 APK; the paired-PC lane remains device-unproven.",
-          "The local release gate passed 2120 / 1 skipped / 0 failed at eddbae7. Hosted GitHub CI failed separately on three layout/geometry tests in each Python 3.12 and 3.13 job; the Release workflow stopped at unit tests and skipped packaging and publication.",
-          "No Reality Gate canonical run was performed for the v0.3.1 release."
+          "Pairing between the v0.3.1 companion and Windows v1.0.0 has not been device-tested."
         ],
         "evidenceIds": [
           "shipped-site-manifest"
@@ -128,19 +139,19 @@
           "id": "windows-public",
           "platform": "windows",
           "track": "PUBLIC",
-          "version": "0.3.1",
+          "version": "1.0.0",
           "publicationState": "PUBLIC_RELEASE",
-          "publishedAt": "2026-10-01",
-          "sourceCommit": "eddbae7a2763d1994dae1e43e744ca8225d93eb3",
+          "publishedAt": "2026-12-11",
+          "sourceCommit": "70c1fc6503f6734ab7908336d646c5c89a22283b",
           "artifacts": [
             {
-              "filename": "CacheVault-v0.3.1-windows.zip",
-              "sizeBytes": 43275615,
-              "sha256": "d0c59c440b1d5787c9319e1bdf8829f117ccaa2d64d3424dd6955a84fb975d45",
-              "downloadUrl": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/CacheVault-v0.3.1-windows.zip",
-              "sha256Url": "https://downloads.theprooffoundry.com/cache-vault/v0.3.1/SHA256SUMS.txt",
+              "filename": "CacheVault-v1.0.0-windows.zip",
+              "sizeBytes": 40765430,
+              "sha256": "6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d",
+              "downloadUrl": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/CacheVault-v1.0.0-windows.zip",
+              "sha256Url": "https://downloads.theprooffoundry.com/cache-vault/v1.0.0/SHA256SUMS.txt",
               "signingStatus": "UNSIGNED",
-              "distributionType": "Windows installer ZIP",
+              "distributionType": "Portable ZIP (unsigned)",
               "sourcePlatform": "Windows"
             }
           ],

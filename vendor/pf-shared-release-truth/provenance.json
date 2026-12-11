@@ -5,13 +5,13 @@
   "sourceCommit": "c5df5bb805f88af41456351e3a648063f3da03c8",
   "sourceTree": "5be20b8ab334a9f85d4d2b74edb8200c5ab21122",
   "foundationCommit": "2258341bfa47de187147b03617e7dfa9ade678bf",
-  "modelSha256": "977338218fa84389fb833713fd1e4e35bf200ebfaf53591273e1d8177d6ebb4b",
+  "modelSha256": "36696bddb4d12def732cd59c392d9ab7ce2eabfb13ad5c242a45f2b7bcc25e15",
   "files": [
     {
       "source": "proof-foundry-app/release-truth/release-truth.json",
       "destination": "release-truth.json",
       "blob": null,
-      "sha256": "bd118a03b469ebef0337a467060f73ed2c6e0f042eaf5c283cb7cfb71750b7c4"
+      "sha256": "c032df0190855b4622d816dac766054e59bdd32923674acdc8f058277c2c4812"
     },
     {
       "source": "proof-foundry-app/packages/pf-release-truth/index.js",
@@ -81,6 +81,15 @@
       "priorFileSha256": "700983fe57e6c5c85e56e65bab4e78d2fc915d8039b43b17988ca9b3d233facb",
       "priorModelSha256": "c242eaabed44a866e10cbf58b5e8f16a925b5910707e2b22da3b83db2778d6de",
       "note": "Website-side amendment ahead of App-repo custody, as on 2026-10-25, 2026-11-27, 2026-12-05 and 2026-12-06. The seal is re-established so any further unsanctioned drift still breaks the build; the App repository remains the canonical home and should absorb this amendment. blob is null because no App-repo blob exists for the amended bytes."
+    },
+    {
+      "amendedAt": "2026-12-11",
+      "file": "release-truth.json",
+      "scope": "cache-vault product only: Windows public release 0.3.1 -> 1.0.0 (portable ZIP CacheVault-v1.0.0-windows.zip, 40,765,430 bytes, built deterministically twice from the rc9 exe of source commit 70c1fc6; downloads at downloads.theprooffoundry.com/cache-vault/v1.0.0/; local release gate 3344/38 skipped/0 failed, license E2E 22/22, acceptance 22/22, local rollback drill); limitations rewritten from a check of the rc9 source (database not encrypted, sensitive-clip scope, backups and Permanently delete, Mobile Access binding, portable app, unpublished source). Android channel unchanged at v0.3.1.",
+      "authorization": "PENDING: candidate only. Needs the owner's go-live approval of the exact v1.0.0 files before upload, stage or production deploy.",
+      "priorFileSha256": "bd118a03b469ebef0337a467060f73ed2c6e0f042eaf5c283cb7cfb71750b7c4",
+      "priorModelSha256": "977338218fa84389fb833713fd1e4e35bf200ebfaf53591273e1d8177d6ebb4b",
+      "note": "Website-side amendment ahead of App-repo custody, as on 2026-10-25, 2026-11-27, 2026-12-05, 2026-12-06 and 2026-12-07. The seal is re-established so any further unsanctioned drift still breaks the build; the App repository remains the canonical home and should absorb this amendment. blob is null because no App-repo blob exists for the amended bytes."
     }
   ]
 }

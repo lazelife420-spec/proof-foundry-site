@@ -79,7 +79,7 @@ Assert-Binding 'Home exposes no static digest and sends visitors to human proof 
 $cvManifest = @($manifest.products | Where-Object id -eq 'cache-vault' | Select-Object -First 1)[0]
 $cvRegistry = @($registry.products | Where-Object id -eq 'cache-vault' | Select-Object -First 1)[0]
 $cvTruth = @($truthIndex.products | Where-Object id -eq 'cache-vault' | Select-Object -First 1)[0]
-Assert-Binding 'Cache Vault Windows and Android v0.3.1 stay source-bound across catalogue and public records' ($cvManifest.release.publicVersion -eq '0.3.1' -and $cvManifest.release.companionPublicVersion -eq '0.3.1' -and $cvRegistry.release.publicVersion -eq '0.3.1' -and $cvRegistry.artifacts.Count -ge 2 -and $cvTruth.version -eq '0.3.1' -and $software -match 'data-directory-entry="cache-vault"' -and $software -match 'Windows · v0\.3\.1 / Android · v0\.3\.1')
+Assert-Binding 'Cache Vault Windows v1.0.0 and Android v0.3.1 stay source-bound across catalogue and public records' ($cvManifest.release.publicVersion -eq '1.0.0' -and $cvManifest.release.companionPublicVersion -eq '0.3.1' -and $cvRegistry.release.publicVersion -eq '1.0.0' -and $cvRegistry.artifacts.Count -ge 2 -and $cvTruth.version -eq '1.0.0' -and $software -match 'data-directory-entry="cache-vault"' -and $software -match 'Windows · v1\.0\.0 / Android · v0\.3\.1')
 foreach ($page in @(@{name='homepage';html=$homeHtml},@{name='software';html=$software})) {
   $ids = @([regex]::Matches($page.html, '\bid="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
   Assert-Binding "$($page.name): document IDs are unique" (@($ids | Sort-Object -Unique).Count -eq $ids.Count)

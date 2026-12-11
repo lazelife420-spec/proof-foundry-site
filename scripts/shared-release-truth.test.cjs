@@ -29,8 +29,8 @@ function fixture() {
 test('website authority uses the remotely preserved seven-product model and exact website projection', () => {
   const result = readAuthoredInputs();
   assert.equal(result.manifest.products.length, 7);
-  assert.equal(result.projection.modelSha256, '977338218fa84389fb833713fd1e4e35bf200ebfaf53591273e1d8177d6ebb4b');
-  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), '0049f10b99919714ff99e33c7886e4617d61fe3c67bdc1b14513b431463c5c93');
+  assert.equal(result.projection.modelSha256, '36696bddb4d12def732cd59c392d9ab7ce2eabfb13ad5c242a45f2b7bcc25e15');
+  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), '10bd1b0bb7149b9ce6b5aec67b407b3567ff2374084b5e1ff0e9df4d4891eeff');
   assert.equal(result.provenance.mode, 'WEBSITE_SOURCE_AUTHORITY');
   assert.equal(result.provenance.foundationAuthorityScope, 'HISTORICAL_RECONCILIATION_SNAPSHOT');
 });
@@ -84,9 +84,10 @@ test('Lights Out receipt references without a public URL stay word for word as u
   assert.deepEqual(ps.unlinkedEvidence, ['Unpublished receipt']);
   assert.deepEqual(ps.evidence, product(compile(model, presentation).manifest, 'proofshot').evidence);
 });
-test('Cache Vault failed CI and debug-build limits remain reported evidence', () => {
+test('Cache Vault hosted-CI, Reality Gate and debug-build limits remain reported evidence', () => {
   const p = product(compile(model, presentation).manifest, 'cache-vault');
-  assert.ok(p.tests.some(t => t.result.startsWith('FAILED')));
+  assert.ok(p.tests.some(t => t.label === 'Reality Gate governed run'));
+  assert.ok(p.limits.some(l => l.includes('Hosted CI was not run for this release')));
   assert.ok(p.limits.some(l => l.includes('debug-signed app')));
   assert.equal(compile(model, presentation).provenance.qualificationInterpretation, 'REPORTED_BY_AUTHORED_SOURCE');
 });
