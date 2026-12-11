@@ -18,6 +18,10 @@
           "body": "Capture text, code, URLs, and image buffers in a searchable history while Cache Vault is active."
         },
         {
+          "title": "Leave private copies private",
+          "body": "Password managers can mark a copy as private. Cache Vault honors that mark and never saves those copies."
+        },
+        {
           "title": "Bring a clip back fast",
           "body": "Search saved clips in Quick Paste and copy one back without losing your place in the current app."
         },
@@ -42,24 +46,60 @@
     {
       "type": "faq",
       "id": "faq",
-      "kicker": "Privacy & Data Control",
-      "title": "Frequently Asked Questions",
+      "kicker": "Before you download or buy",
+      "title": "Questions people ask first",
       "items": [
         {
-          "title": "What data is captured by Cache Vault?",
-          "body": "Text snippets, developer code, URLs, and image buffers copied to your system clipboard while Cache Vault is active."
+          "title": "Is the free version really free?",
+          "body": "Yes. Capture, search, Favorites, Quick Paste, Stamped Receipts, Vault Lock and single-clip export stay free. Founder adds advanced export and organization tools on top."
         },
         {
-          "title": "Is my clipboard data uploaded to the cloud?",
-          "body": "No cloud account or cloud storage is required. Core desktop features work locally on your machine. The optional Android companion communicates directly with your desktop over your local network."
+          "title": "Is Founder a subscription?",
+          "body": "No. Founder is a one-time purchase of USD 19, plus any tax shown at checkout, and includes every Cache Vault 1.x update."
         },
         {
-          "title": "Where is clip history stored?",
-          "body": "Clips are stored in a profile-isolated local database within your local profile application data directory."
+          "title": "What is the Quick Paste shortcut?",
+          "body": "Ctrl+Alt+Shift+V opens Quick Paste. It is the only shortcut Cache Vault sets up by default, so it stays out of the way of Ctrl+Shift+V and Ctrl+Shift+C in your other apps. You can change it, or add more, in Settings."
         },
         {
-          "title": "How do portable exports work?",
-          "body": "Selected collections are exported to a portable folder/ZIP containing an index.html file for reading, a manifest.json for parsing, and a stamped_receipt.txt recording export details."
+          "title": "What if it is not for me?",
+          "body": "Founder comes with a 30-day money-back guarantee. Ask within 30 days of purchase and you get a full refund."
+        },
+        {
+          "title": "How do I get my license?",
+          "body": "During the Founder period licenses are issued by hand and arrive by email as a license file. It activates offline, with no account."
+        },
+        {
+          "title": "Why does Windows show a warning?",
+          "body": "Cache Vault is not code-signed, so Microsoft Defender SmartScreen may say the app is unrecognized. That is about the missing signature, not a scan of the file. Check the published SHA-256: a match proves you have the exact file we published, and the Truth File says what was tested. Whether to open it is your decision. If the checksum does not match, do not run it. Windows 11 Smart App Control may block this build when enabled. If it is blocked, keep Smart App Control enabled and contact support with the exact message and your Windows build."
+        },
+        {
+          "title": "What happens on first run?",
+          "body": "Your vault starts empty and says so. Copy something as you normally would and it appears in the list; open Quick Paste to bring it back."
+        },
+        {
+          "title": "Does my clipboard leave my PC?",
+          "body": "The desktop app keeps your history in a local database and needs no cloud account. The optional Android companion talks to your PC over your local network."
+        },
+        {
+          "title": "What data is captured?",
+          "body": "Text, code, links and images you copy while Cache Vault is running. You can pause capture, delete entries or clear collections at any time."
+        },
+        {
+          "title": "Is my clipboard history encrypted?",
+          "body": "Not all of it. Your history is kept in an ordinary local database on your PC, so anyone who can sign in to your Windows account could read it. Clips Cache Vault recognizes as sensitive, such as keys, tokens, card numbers and one-time codes, are blocked by default. If you let one through, it is encrypted only while Vault Lock is on, and it expires after 10 minutes. Vault Lock itself hides your history behind a lock screen; it does not encrypt the database."
+        },
+        {
+          "title": "How do exports work?",
+          "body": "Selected clips export to a folder or ZIP with an index.html to read, a manifest.json to parse and a stamped_receipt.txt recording the export."
+        },
+        {
+          "title": "What if my vault file gets damaged?",
+          "body": "Cache Vault checks the vault when it opens. If it finds damage it tells you plainly instead of failing silently, sets the existing backups aside so they are not overwritten, and takes a verified snapshot before any upgrade."
+        },
+        {
+          "title": "Does it save passwords from my password manager?",
+          "body": "Apps such as password managers can mark a copy as private to keep it out of Windows clipboard history. Cache Vault honors that mark and does not save those copies."
         }
       ]
     },
@@ -69,17 +109,17 @@
     "related"
   ],
   "meta": {
-    "title": "Cache Vault — Find the clip. Get back to work. | The Proof Foundry",
-    "description": "A local clipboard workspace for Windows. Keep copied text and images searchable, then bring saved clips back with Quick Paste. Public {{product.versionLabel}}.",
+    "title": "Cache Vault: Local Clipboard Manager for Windows (Free) | The Proof Foundry",
+    "description": "Cache Vault is a local clipboard manager for Windows. It keeps your clipboard history past Win+V’s 25 items and across restarts, searchable with Quick Paste. Free; Founder Edition USD 19 once.",
     "viewport": "width=device-width, initial-scale=1",
     "robots": "index, follow",
     "themeColor": "#0B0F14",
-    "ogTitle": "Cache Vault — Find the clip. Get back to work.",
-    "ogDescription": "A local clipboard workspace for Windows. Keep copied text and images searchable, then bring saved clips back with Quick Paste. Public {{product.versionLabel}}.",
+    "ogTitle": "Cache Vault: a local clipboard manager for Windows",
+    "ogDescription": "Cache Vault is a local clipboard manager for Windows. It keeps your clipboard history past Win+V’s 25 items and across restarts, searchable with Quick Paste. Free; Founder Edition USD 19 once.",
     "ogType": "product",
-    "ogImage": "https://theprooffoundry.com/brand/PF_SOCIAL_CARD.png",
+    "ogImage": "https://theprooffoundry.com/assets/cache-vault/cv-social-card.png",
     "twitterCard": "summary_large_image",
-    "twitterImage": "https://theprooffoundry.com/brand/PF_SOCIAL_CARD.png"
+    "twitterImage": "https://theprooffoundry.com/assets/cache-vault/cv-social-card.png"
   },
   "contentSource": "content.html",
   "schemaVersion": 2,
@@ -112,23 +152,23 @@
   "hero": {
     "variant": "split",
     "sceneFamily": "archive-workbench",
-    "kicker": "Local clipboard workspace",
+    "kicker": "Local clipboard manager for Windows",
     "headline": "Find the clip. Get back to work.",
-    "lede": "Keep copied text and images searchable. Find a saved clip with Quick Paste, bring it back to your clipboard, and keep useful work together.",
+    "lede": "Win+V forgets after 25 items and a restart. Cache Vault keeps your copied text, code, links and images on your PC, searchable. Press Ctrl+Alt+Shift+V and Quick Paste brings any clip back. No account needed.",
     "media": {
       "src": "/assets/cache-vault/cv-quick-paste.png",
       "mobileSrc": "/assets/cache-vault/cv-quick-paste-mobile.png",
       "alt": "Quick Paste search showing a saved command clip ready to reuse.",
-      "caption": "Historical Quick Paste interface, with saved clips ready to copy. Exact capture build is not attested; this is not the new Electron desktop.",
+      "caption": "Quick Paste with sample clips, ready to copy back.",
       "anchorId": "quick-paste"
     },
     "primaryAction": {
-      "label": "Get Cache Vault for Windows",
+      "label": "Download free for Windows",
       "href": "#download"
     },
     "secondaryAction": {
-      "label": "See how Quick Paste works",
-      "href": "#quick-paste"
+      "label": "See Founder · $19 once",
+      "href": "#founder"
     }
   },
   "card": {
@@ -138,7 +178,10 @@
     "mediaAlt": "Cache Vault Quick Paste interface with searchable sample clipboard items"
   },
   "lifecycle": "public-eligible",
-  "commerce": { "status": "FREE", "label": "Free download" },
+  "commerce": {
+    "status": "FREE",
+    "label": "Free download"
+  },
   "placement": {
     "catalog": true
   },
@@ -146,7 +189,7 @@
     "sceneFamily": "archive-workbench",
     "role": "studioPortfolio",
     "order": 10,
-      "tier": "featured",
+    "tier": "featured",
     "presentation": "feature",
     "visibility": "visible",
     "mediaDisclosure": "Quick Paste · sample saved clips.",
