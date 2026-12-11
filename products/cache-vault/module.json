@@ -35,7 +35,7 @@
         },
         {
           "title": "Take a record with you",
-          "body": "Export selected clips with a readable index, a machine-readable manifest, and a stamped receipt."
+          "body": "With Founder, export selected clips with a readable index, a machine-readable manifest, and a stamped receipt."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "items": [
         {
           "title": "Is the free version really free?",
-          "body": "Yes. Capture, search, Favorites, Quick Paste, Stamped Receipts, Vault Lock and single-clip export stay free. Founder adds advanced export and organization tools on top."
+          "body": "Yes. Capture, search, Favorites, Quick Paste, Stamped Receipts, Vault Lock, cleanup suggestions and saving an image clip as PNG stay free. Founder adds exports, editable copies, Snippet Macros, custom Safes and Duplicate Review on top."
         },
         {
           "title": "Is Founder a subscription?",
@@ -79,7 +79,7 @@
         },
         {
           "title": "Does my clipboard leave my PC?",
-          "body": "The desktop app keeps your history in a local database and needs no cloud account. The optional Android companion talks to your PC over your local network."
+          "body": "The desktop app keeps your history in a local database and needs no cloud account. The optional Android companion connects straight to your PC when you turn on Mobile Access, with no internet relay."
         },
         {
           "title": "What data is captured?",
@@ -87,11 +87,11 @@
         },
         {
           "title": "Is my clipboard history encrypted?",
-          "body": "Not all of it. Your history is kept in an ordinary local database on your PC, so anyone who can sign in to your Windows account could read it. Clips Cache Vault recognizes as sensitive, such as keys, tokens, card numbers and one-time codes, are blocked by default. If you let one through, it is encrypted only while Vault Lock is on, and it expires after 10 minutes. Vault Lock itself hides your history behind a lock screen; it does not encrypt the database."
+          "body": "Not all of it. Your history is kept in an ordinary local database on your PC, so anyone who can sign in to your Windows account could read it. Clips Cache Vault recognizes as sensitive, such as keys, tokens, card numbers and one-time codes, are kept out of automatic capture by default. If you save one yourself, it is encrypted only while Vault Lock is on, and its content is cleared after 10 minutes; its title (the first line, up to 80 characters) stays readable. Vault Lock itself hides your history behind a lock screen; it does not encrypt the database."
         },
         {
           "title": "How do exports work?",
-          "body": "Selected clips export to a folder or ZIP with an index.html to read, a manifest.json to parse and a stamped_receipt.txt recording the export."
+          "body": "With Founder, selected clips export to a folder or ZIP with an index.html to read, a manifest.json to parse and a stamped_receipt.txt recording the export."
         },
         {
           "title": "What if my vault file gets damaged?",
