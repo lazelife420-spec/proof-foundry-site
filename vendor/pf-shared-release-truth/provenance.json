@@ -5,13 +5,13 @@
   "sourceCommit": "c5df5bb805f88af41456351e3a648063f3da03c8",
   "sourceTree": "5be20b8ab334a9f85d4d2b74edb8200c5ab21122",
   "foundationCommit": "2258341bfa47de187147b03617e7dfa9ade678bf",
-  "modelSha256": "36696bddb4d12def732cd59c392d9ab7ce2eabfb13ad5c242a45f2b7bcc25e15",
+  "modelSha256": "07b1b9044eec479da11dec17c47fff4bc9c72a871c0f08dfbc374c158ab589e0",
   "files": [
     {
       "source": "proof-foundry-app/release-truth/release-truth.json",
       "destination": "release-truth.json",
       "blob": null,
-      "sha256": "c032df0190855b4622d816dac766054e59bdd32923674acdc8f058277c2c4812"
+      "sha256": "b0b5f6b860b99e5013dda1d080cdff20c053f84efdf2e1328104a3c62b442fae"
     },
     {
       "source": "proof-foundry-app/packages/pf-release-truth/index.js",

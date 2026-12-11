@@ -138,7 +138,7 @@ Assert-Condition ($cvRegistry.release.publicVersion -eq '1.0.0' -and $cvSource.r
 Assert-Condition ($null -eq $cvRegistry.release.candidateVersion -and $null -eq $cvSource.release.companionCandidateVersion) "Registry and manifest Cache Vault carry no current candidate version"
 Assert-Condition ($cvRegistry.release.publishedAt -eq '2026-12-11' -and $cvSource.release.sourceCommit -eq '70c1fc6503f6734ab7908336d646c5c89a22283b') "Registry and manifest Cache Vault date and source match the v1.0.0 release receipt"
 Assert-Condition ($cvRegistry.artifacts[0].sha256 -eq '6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d' -and $cvRegistry.artifacts[1].sha256 -eq '863f8a5846083cb0372e1046ac1e9363e6203b4880cc2c6a7ca0da8b1b451988') "Registry keeps distinct Windows ZIP and Android APK digests"
-Assert-Condition ($cvRegistry.verification.verificationType -notcontains 'REALITY_GATE' -and $cvRegistry.limits -match 'Reality Gate') "Registry does not claim Reality Gate verification for v1.0.0 and states the Reality Gate scope"
+Assert-Condition ($cvRegistry.verification.verificationType -contains 'REALITY_GATE' -and $cvSource.presentation.evidenceClass.REALITY_GATE -ceq 'MANIFEST_ONLY' -and $cvRegistry.verification.status -eq 'VERIFIED' -and @($cvRegistry.limits | Where-Object { $_ -match 'authenticated locally with HMAC; third parties cannot verify it independently' }).Count -eq 1) "Registry records the v1.0.0 Reality Gate run as named in the release receipt but not published, and says third parties cannot verify it"
 
 $psRegistry = $registryJson.products | Where-Object { $_.id -eq 'proofshot' }
 Assert-Condition ($psRegistry.release.publicVersion -eq '2.0.0') 'Registry ProofShot public version is 2.0.0'

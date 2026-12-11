@@ -3,7 +3,7 @@
   "reviewOnly": true,
   "activation": "NOT_AUTHORIZED",
   "registerSha256": "29efa3120b7c2ea04b5ec21098f71a2e91c4a8dbb91605fa150421c75a6d7b85",
-  "websiteReleaseTruthSha256": "c032df0190855b4622d816dac766054e59bdd32923674acdc8f058277c2c4812",
+  "websiteReleaseTruthSha256": "b0b5f6b860b99e5013dda1d080cdff20c053f84efdf2e1328104a3c62b442fae",
   "appReferenceCommit": "1982486667749ebc6310e77738a0626e960e2690",
   "evidenceIds": [
     "PF-INDEX-20261101",

@@ -55,6 +55,7 @@
             "ARTIFACT_HASH_VERIFIED",
             "ARTIFACT_CUSTODY",
             "RUNTIME_VALIDATION",
+            "REALITY_GATE",
             "PUBLIC_DOWNLOAD"
           ],
           "receiptId": "20261211-release-70c1fc6",
@@ -79,7 +80,7 @@
           },
           {
             "label": "Reality Gate governed run",
-            "result": "PENDING"
+            "result": "280 passed · 0 failed · 0 skipped across the 26 test files in the release's Reality Gate scope (a subset of the full 3344-test gate) · receipt a062ee19-13ab-4389-afff-b08f94d48ad7"
           },
           {
             "label": "Android companion v0.3.1 (unchanged)",
@@ -118,7 +119,7 @@
           "The Windows download is a portable app (CacheVault.exe and release notes in a ZIP). There is no installer and no automatic updater.",
           "The v1.0.0 source (commit 70c1fc6) is not published on GitHub yet; the public repository ends at v0.3.1.",
           "The local release gate passed 3344 / 38 skipped / 0 failed at 70c1fc6. Hosted CI was not run for this release.",
-          "No Reality Gate governed run is recorded for this release yet.",
+          "Reality Gate governed run on 70c1fc6: 280 passed · 0 failed · 0 skipped across the 26 test files in the release's Reality Gate scope (a subset of the full 3344-test gate) · receipt a062ee19-13ab-4389-afff-b08f94d48ad7. The Reality Gate receipt is authenticated locally with HMAC; third parties cannot verify it independently. Test counts are reported from retained logs.",
           "The history database is an ordinary local SQLite file and is not encrypted. Sensitive-looking clips are kept out of automatic capture by default; a sensitive clip saved by hand is encrypted only while Vault Lock is on, its content is cleared after 10 minutes, and its title (the first line, up to 80 characters) stays readable.",
           "\"Permanently delete\" does not yet remove the item from the automatic daily backups (the last 5 are kept), the pre-upgrade copy, or backups set aside after damage.",
           "Mobile Access (off by default) listens on port 8742 on all of the PC’s network connections, over TLS pinned by a QR code, with no internet relay. Use it on networks you trust.",

@@ -29,8 +29,8 @@ function fixture() {
 test('website authority uses the remotely preserved seven-product model and exact website projection', () => {
   const result = readAuthoredInputs();
   assert.equal(result.manifest.products.length, 7);
-  assert.equal(result.projection.modelSha256, '36696bddb4d12def732cd59c392d9ab7ce2eabfb13ad5c242a45f2b7bcc25e15');
-  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), '10bd1b0bb7149b9ce6b5aec67b407b3567ff2374084b5e1ff0e9df4d4891eeff');
+  assert.equal(result.projection.modelSha256, '07b1b9044eec479da11dec17c47fff4bc9c72a871c0f08dfbc374c158ab589e0');
+  assert.equal(crypto.createHash('sha256').update(result.projectionBytes).digest('hex'), 'ee3e67430076fd7fb777a1dfe45fde11e8748e444b6270966ca1399f12998699');
   assert.equal(result.provenance.mode, 'WEBSITE_SOURCE_AUTHORITY');
   assert.equal(result.provenance.foundationAuthorityScope, 'HISTORICAL_RECONCILIATION_SNAPSHOT');
 });
