@@ -18,6 +18,10 @@
           "body": "Capture text, code, URLs, and image buffers in a searchable history while Cache Vault is active."
         },
         {
+          "title": "Leave private copies private",
+          "body": "Password managers can mark a copy as private. Cache Vault honors that mark and never saves those copies."
+        },
+        {
           "title": "Bring a clip back fast",
           "body": "Search saved clips in Quick Paste and copy one back without losing your place in the current app."
         },
@@ -101,17 +105,17 @@
     "related"
   ],
   "meta": {
-    "title": "Cache Vault — Find the clip. Get back to work. | The Proof Foundry",
-    "description": "A local clipboard vault for Windows. Keep copied text and images searchable and bring any clip back with Quick Paste. Free download; Founder Edition USD 19 once.",
+    "title": "Cache Vault: Local Clipboard Manager for Windows (Free) | The Proof Foundry",
+    "description": "Cache Vault is a local clipboard manager for Windows. It keeps your clipboard history past Win+V’s 25 items and across restarts, searchable with Quick Paste. Free; Founder Edition USD 19 once.",
     "viewport": "width=device-width, initial-scale=1",
     "robots": "index, follow",
     "themeColor": "#0B0F14",
-    "ogTitle": "Cache Vault — Find the clip. Get back to work.",
-    "ogDescription": "A local clipboard vault for Windows. Keep copied text and images searchable and bring any clip back with Quick Paste. Free download; Founder Edition USD 19 once.",
+    "ogTitle": "Cache Vault: a local clipboard manager for Windows",
+    "ogDescription": "Cache Vault is a local clipboard manager for Windows. It keeps your clipboard history past Win+V’s 25 items and across restarts, searchable with Quick Paste. Free; Founder Edition USD 19 once.",
     "ogType": "product",
-    "ogImage": "https://theprooffoundry.com/brand/PF_SOCIAL_CARD.png",
+    "ogImage": "https://theprooffoundry.com/assets/cache-vault/cv-social-card.png",
     "twitterCard": "summary_large_image",
-    "twitterImage": "https://theprooffoundry.com/brand/PF_SOCIAL_CARD.png"
+    "twitterImage": "https://theprooffoundry.com/assets/cache-vault/cv-social-card.png"
   },
   "contentSource": "content.html",
   "schemaVersion": 2,
@@ -144,9 +148,9 @@
   "hero": {
     "variant": "split",
     "sceneFamily": "archive-workbench",
-    "kicker": "Local clipboard vault for Windows",
+    "kicker": "Local clipboard manager for Windows",
     "headline": "Find the clip. Get back to work.",
-    "lede": "Keep copied text, code, links and images searchable on your PC. Press Ctrl+Alt+Shift+V and Quick Paste brings any saved clip back. No account needed.",
+    "lede": "Win+V forgets after 25 items and a restart. Cache Vault keeps your copied text, code, links and images on your PC, searchable. Press Ctrl+Alt+Shift+V and Quick Paste brings any clip back. No account needed.",
     "media": {
       "src": "/assets/cache-vault/cv-quick-paste.png",
       "mobileSrc": "/assets/cache-vault/cv-quick-paste-mobile.png",

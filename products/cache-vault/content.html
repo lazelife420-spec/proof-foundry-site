@@ -6,6 +6,9 @@
 <!-- 1b · PROOF BAND: why you can trust an unsigned download -->
 <section class="cv-proof-band" id="proof-band" aria-labelledby="cv-proof-title"><h2 class="cv-visually-hidden" id="cv-proof-title">Why you can check this download</h2><ul class="cv-proof-list"><li><span class="cv-proof-label">Unsigned by Windows</span><strong>Receipt-backed by us.</strong><p>We don’t rent a code-signing certificate. Every public download has a release receipt and a published record of what was tested.</p><a class="text-link" href="/proof-standard/">How the Proof Standard works ↗</a></li><li><span class="cv-proof-label">Check the file</span><strong>One SHA-256 per download.</strong><p>Compare the checksum before you run anything. A match means you have exactly the file we published.</p><a class="text-link" href="#verify">Verify in one line ↓</a></li><li><span class="cv-proof-label">Limits included</span><strong>A Truth File, not a pitch.</strong><p>What is tested, what isn’t, and what hasn’t shipped yet are written down in public.</p><a class="text-link" href="/truth-files/cache-vault/">Open the Truth File ↗</a></li></ul></section>
 
+<!-- 1c · WIN+V COMPARISON -->
+<section class="cv-winv" id="vs-win-v" aria-labelledby="cv-winv-title"><div class="section-heading pp-section-head"><p class="kicker pp-kicker">Already have Win+V?</p><h2 id="cv-winv-title">Windows clipboard history forgets. Cache Vault doesn’t.</h2></div><table class="cv-winv-table"><thead><tr><th scope="col"><span class="cv-visually-hidden">Question</span></th><th scope="col">Windows clipboard history (Win+V)</th><th scope="col">Cache Vault</th></tr></thead><tbody><tr><th scope="row">How much it keeps</th><td>25 items; the oldest unpinned ones drop off</td><td>Your whole history, up to the limit you set</td></tr><tr><th scope="row">After a restart</th><td>Unpinned items are cleared</td><td>Everything is still there</td></tr><tr><th scope="row">Finding an old copy</th><td>Scroll the recent list</td><td>Search by text in Quick Paste</td></tr></tbody></table><p class="cv-winv-source">Win+V limits from <a href="https://support.microsoft.com/help/4028529/windows-10-clipboard">Microsoft’s clipboard help page</a>.</p></section>
+
 <!-- 2 · USER OUTCOMES: concise product workflow -->
 
 
@@ -56,11 +59,10 @@
 <section class="evidence-section" data-editorial-claim="cache-vault.evolution"><h3>How the archive grew</h3><p>14 June 2026 — the local clipboard MVP and Quick Paste appear in the surviving Git record.</p>
 <p>1 October 2026 — v0.3.1 adds phone-side capture to the public Android release, with Android’s foreground restrictions made explicit.</p>
 <p>23 October 2026 — local development records selective encryption of sensitive text and related search protections.</p>
-<p>1 November 2026 — a new Electron presentation is packaged locally. During this review it advances from an Electron 33 working copy to committed Electron 44 source and a replacement development package.</p></section>
-<section class="evidence-section" data-editorial-claim="cache-vault.today"><h3>Public release and the new desktop</h3><p>The public v0.3.1 channel contains Windows and Android downloads. Its established Windows interface and Quick Paste remain the public reference. The newer local desktop uses Electron and React while keeping the Python storage, search and cryptographic core.</p>
-<p>The latest local package inspected here identifies Electron 44.10.1 and source commit a28c600. It remains an unsigned development build and requires a compatible Python installation on the host. Its named migration acceptance report has not been located, so this preview is not presented as the accepted public release.</p></section>
-<section class="evidence-section" data-editorial-claim="cache-vault.workflow"><h3>Find it, reuse it, keep the record</h3><p>Copy something useful. Search the vault or open Quick Paste, choose the clip and copy it back. Group the material you want to keep, then export a reference copy when you need it outside the vault. On Android, phone-local capture and viewing a paired PC vault are different workflows; current local pairing work must not be mistaken for a new public desktop release.</p></section>
-<section class="evidence-section" data-editorial-claim="cache-vault.limits"><h3>What is still on the bench</h3><p>The Electron interface is a local candidate, not a promise that every proposed enhancement has shipped. HUD overlays, OCR, semantic search, AI assistants, new queue systems and Merkle-based evidence remain outside this page’s available-feature claims. No performance benchmark or absolute privacy guarantee is asserted here.</p></section><p class="note pp-small-note">Product history reviewed 1 November 2026. The earliest surviving source record is not a claimed conception date.</p></div></details>
+<p>December 2026 — v1.0 is being qualified on the established Windows interface, with the Founder Edition license.</p></section>
+<section class="evidence-section" data-editorial-claim="cache-vault.today"><h3>Public release today</h3><p>The public channel contains Windows and Android downloads. The established Windows interface and Quick Paste are the product; there is no separate desktop candidate on this page.</p></section>
+<section class="evidence-section" data-editorial-claim="cache-vault.workflow"><h3>Find it, reuse it, keep the record</h3><p>Copy something useful. Search the vault or open Quick Paste, choose the clip and copy it back. Group the material you want to keep, then export a reference copy when you need it outside the vault. On Android, phone-local capture and viewing a paired PC vault are different workflows.</p></section>
+<section class="evidence-section" data-editorial-claim="cache-vault.limits"><h3>What is still on the bench</h3><p>HUD overlays, OCR, semantic search, AI assistants, new queue systems and Merkle-based evidence remain outside this page’s available-feature claims. No performance benchmark or absolute privacy guarantee is asserted here.</p></section><p class="note pp-small-note">Product history reviewed 1 November 2026. The earliest surviving source record is not a claimed conception date.</p></div></details>
 
 <section class="pp-onboard pp-section" id="onboarding">
   <div class="section-heading pp-section-head">
@@ -107,7 +109,6 @@
 <li>Companion SHA256SUMS.txt (v{{product.companionVersion}} Android APK)</li>
 <li>Test suite: {{product.testCount}}</li>
 <li>Companion release-signing certificate verified; phone-local capture smoke passed 9/9 on a debug build on a physical Samsung Galaxy S23. The shipped APK runtime and paired-PC lane were not device-proven by that smoke.</li>
-<li>Hosted GitHub CI failed separately on two layout-mode and one window-geometry test in each Python 3.12 and 3.13 job; the Release workflow skipped packaging after its unit-test failure.</li>
 </ul>
 </article>
 </div>
@@ -170,6 +171,8 @@
   <h2 class="pp-h2">Your clipboard,<br>with a memory.</h2>
   <p class="pp-lede">Install the vault, copy as you always do, and find it all when it matters.</p>
   <div class="studio-actions"><a class="button button-primary" href="#download">Download Cache Vault for Windows<span aria-hidden="true">↗</span></a><a class="text-link" href="/support/">Support &amp; troubleshooting guide <span aria-hidden="true">↗</span></a></div>
+
+  <p class="cv-maker-line">Built by one independent developer. Email <a href="mailto:support@theprooffoundry.com">support@theprooffoundry.com</a> and you’ll get an answer from the person who wrote it.</p>
 </section>
 
 <!-- @product-wayfinding -->
