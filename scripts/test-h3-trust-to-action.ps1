@@ -75,14 +75,14 @@ Assert-Condition ($gl -match 'onboarding-list[\s\S]*%TEMP%\\GhostLayer\\') "P1: 
 Assert-Condition ($fc -match 'onboarding-list[\s\S]*com\.prooffoundry\.skyfoundry') "P1: ForgeCast leftovers cite app-private storage"
 # Onboarding stays availability-honest per product: Lights Out v11.2.0 is now a
 # public release, so its onboarding names the real download; Cache Vault ships a
-# final public release and its onboarding must match the live v0.3.1 download
+# final public release and its onboarding must match the live v1.0.0 download
 # instead of the RC-era "unavailable" wording.
 Assert-Condition ($lo -match 'Install, update, uninstall') "P1: Lights Out onboarding block present (public-release honest)"
 Assert-Condition ($cv -match 'Install, update, uninstall') "P1: Cache Vault onboarding block present (final-release honest)"
 Assert-Condition ($lo -match 'Download Lights Out v11\.6\.0' -and $lo -notmatch 'not publicly downloadable|currently unavailable') "P1: Lights Out onboarding names the public v11.6.0 download"
-Assert-Condition ($cv -match 'Download v0\.3\.1 \(Windows\)') "P1: Cache Vault onboarding matches the live v0.3.1 download CTA"
-Assert-Condition ($cv -match 'The public Windows v0\.3\.1 release is available from Proof Foundry downloads') "P1: Cache Vault install guidance names the live v0.3.1 release"
-Assert-Condition ($cv -match 'public, release-signed v0\.3\.1 companion APK') "P1: Cache Vault Android public APK is accurately labeled"
+Assert-Condition ($cv -match 'Download v1\.0\.0 \(Windows\)') "P1: Cache Vault onboarding matches the live v1.0.0 download CTA"
+Assert-Condition ($cv -match 'The public Windows v1\.0\.0 release is available from Proof Foundry downloads') "P1: Cache Vault install guidance names the live v1.0.0 release"
+Assert-Condition ($cv -match 'release-signed v0\.3\.1 companion APK') "P1: Cache Vault Android public APK is accurately labeled"
 
 # ── P1: support next-step guidance ──────────────────────────────────────────
 Assert-Condition ($sup -match 'What to do with it') "P1: support template carries next-step guidance"
@@ -106,12 +106,12 @@ Assert-Condition ($rg -match 'href="#evidence-download"') "P2: Reality Gate defe
 
 # ── P2: final-public availability honesty ──────────────────────────────────
 Assert-Condition (
-  $cv -match 'v0\.3\.1 is the current public Windows release' -and
-  $cv -match 'points to Proof Foundry downloads for the v0\.3\.1 Windows ZIP' -and
-  $cv -match 'd0c59c440b1d5787c9319e1bdf8829f117ccaa2d64d3424dd6955a84fb975d45' -and
+  $cv -match 'v1\.0\.0 is the current public Windows release' -and
+  $cv -match 'points to Proof Foundry downloads for the v1\.0\.0 Windows ZIP' -and
+  $cv -match '6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d' -and
   $cv -notmatch 'v0\.2\.3-rc1|v0\.2\.3-rc2' -and
   $cv -notmatch 'intentionally not linked'
-) "P2: Cache Vault availability copy asserts public v0.3.1 (live URL + published digest) and omits RC-era candidate/404 copy"
+) "P2: Cache Vault availability copy asserts public v1.0.0 (live URL + published digest) and omits RC-era candidate/404 copy"
 Assert-Condition ($lo -notmatch 'download again') "P2: Lights Out no longer instructs a download retry while no download exists"
 Assert-Condition ($lo -match '<a href="/support/#report">see the support guide</a>' -and $lo -notmatch 'contact the project') "P2: Lights Out support anchor preserved (P2-1 contract) and named as the support guide"
 

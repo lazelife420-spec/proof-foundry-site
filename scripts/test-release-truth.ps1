@@ -28,17 +28,18 @@ $rgHtml = Get-Content (Join-Path $publicDir "reality-gate\index.html") -Raw
 Assert-Condition ($rgHtml -match 'First-Class CLI &amp; Instance Discovery \(RG-05\)') "Reality Gate matrix includes RG-05"
 Assert-Condition ($rgHtml -match '(?s)First-Class CLI &amp; Instance Discovery \(RG-05\).*?Branch Qualified') "RG-05 matrix row reports Branch Qualified, resolving F01 contradiction"
 
-# 2. Current published release reconciliation: Cache Vault v0.3.1.
+# 2. Current published release reconciliation: Cache Vault v1.0.0.
 $cvHtml = Get-Content (Join-Path $publicDir "cache-vault\index.html") -Raw
 Assert-Condition ($cvHtml -match 'available from Proof Foundry downloads') "Cache Vault exposes explicit download availability notice"
 Assert-Condition ($cvHtml -match 'Proof Foundry downloads') "Cache Vault states distribution source"
-Assert-Condition ($cvHtml -match 'v0\.3\.1 is the current public Windows release') "Cache Vault leads with current public Windows v0.3.1"
-Assert-Condition ($cvHtml -match [regex]::Escape('https://downloads.theprooffoundry.com/cache-vault/v0.3.1/CacheVault-v0.3.1-windows.zip')) "Cache Vault primary CTA resolves to the v0.3.1 Windows ZIP"
-Assert-Condition ($cvHtml -match 'd0c59c440b1d5787c9319e1bdf8829f117ccaa2d64d3424dd6955a84fb975d45') "Cache Vault publishes the v0.3.1 Windows ZIP SHA-256"
+Assert-Condition ($cvHtml -match 'v1\.0\.0 is the current public Windows release') "Cache Vault leads with current public Windows v1.0.0"
+Assert-Condition ($cvHtml -match [regex]::Escape('https://downloads.theprooffoundry.com/cache-vault/v1.0.0/CacheVault-v1.0.0-windows.zip')) "Cache Vault primary CTA resolves to the v1.0.0 Windows ZIP"
+Assert-Condition ($cvHtml -match '6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d') "Cache Vault publishes the v1.0.0 Windows ZIP SHA-256"
 Assert-Condition ($cvHtml -notmatch 'v0\.2\.3-rc1|v0\.2\.3-rc2') "Cache Vault carries no RC1/RC2 candidate strings"
-Assert-Condition ($cvHtml -match 'v0\.3\.1 is the current public Windows release' -and $cvHtml -match 'v0\.3\.0 \(2026-09-30\) is the previous public release') "Cache Vault distinguishes current v0.3.1 from prior public v0.3.0"
+Assert-Condition ($cvHtml -match 'v1\.0\.0 is the current public Windows release' -and $cvHtml -match 'v0\.3\.1 \(2026-10-01\) is the previous public release') "Cache Vault distinguishes current v1.0.0 from prior public v0.3.1"
 Assert-Condition ($cvHtml -match 'Recorded from the v0\.2\.4 Windows release line' -and $cvHtml -match 'sample clips only') "Cache Vault keeps the v0.2.4 film historical and sample-labeled"
-Assert-Condition ($cvHtml -match 'Hosted GitHub CI failed separately' -and $cvHtml -match 'debug build' -and $cvHtml -match 'No Reality Gate canonical run was performed') "Cache Vault scopes hosted CI, device smoke and canonical qualification"
+$cvTfHtml = Get-Content (Join-Path $publicDir "truth-files\cache-vault\index.html") -Raw
+Assert-Condition ($cvHtml -match 'debug build' -and $cvHtml -match 'which lists every release test and its result' -and $cvTfHtml -match 'Hosted CI was not run for this release' -and $cvTfHtml -match 'Reality Gate governed run') "Cache Vault scopes hosted CI, device smoke and the Reality Gate run"
 
 # ProofShot's former no-release guard is superseded by the shipped installer.
 $psHtml = Get-Content (Join-Path $publicDir 'proofshot\index.html') -Raw -Encoding UTF8
@@ -113,7 +114,7 @@ $rgSupport = [regex]::Match($supportPage, '(?s)<article class="detail-card">\s*<
 $cvSupport = [regex]::Match($supportPage, '(?s)<article class="detail-card">\s*<h3><a href="/cache-vault/">.*?</article>').Value
 $cvSupportTruth = $registryJson.products | Where-Object { $_.id -eq 'cache-vault' }
 Assert-Condition ($rgRegistry.release.publicVersion -eq $null -and $rgSupport -match 'Withdrawn · no public download' -and $rgSupport -match 'former v1\.1\.0 release is withdrawn and no public download is available') 'Support derives withdrawn status and no-public-version availability from canonical Reality Gate truth'
-Assert-Condition ($cvSupportTruth.release.publicVersion -eq '0.3.1' -and $cvSupport -match 'Public Windows v0\.3\.1 available') 'Support retains the current public version for an available product'
+Assert-Condition ($cvSupportTruth.release.publicVersion -eq '1.0.0' -and $cvSupport -match 'Public Windows v1\.0\.0 available') 'Support retains the current public version for an available product'
 $cvPage = Get-Content (Join-Path $publicDir 'cache-vault\index.html') -Raw -Encoding UTF8
 $cvSource = @($manifest.products | Where-Object { $_.id -eq 'cache-vault' })[0]
 $cvCompanion = @($cvSource.artifacts | Where-Object { $_.platform -eq 'Android companion' } | Select-Object -First 1)[0]
@@ -133,11 +134,11 @@ Assert-Condition ($roadmapPage -match 'WITHDRAWN' -and $roadmapPage -match 'form
 $cvRegistry = $registryJson.products | Where-Object { $_.id -eq 'cache-vault' }
 Assert-Condition ($cvRegistry.verification.status -eq 'VERIFIED') "Registry Cache Vault verification status is VERIFIED"
 Assert-Condition ($cvRegistry.release.releaseStatus -eq 'PUBLIC_RELEASE') "Registry Cache Vault release status is PUBLIC_RELEASE (final public)"
-Assert-Condition ($cvRegistry.release.publicVersion -eq '0.3.1' -and $cvSource.release.companionPublicVersion -eq '0.3.1') "Registry and manifest Cache Vault Windows and Android public versions are both 0.3.1"
+Assert-Condition ($cvRegistry.release.publicVersion -eq '1.0.0' -and $cvSource.release.companionPublicVersion -eq '0.3.1') "Registry and manifest Cache Vault public versions are Windows 1.0.0 and Android 0.3.1"
 Assert-Condition ($null -eq $cvRegistry.release.candidateVersion -and $null -eq $cvSource.release.companionCandidateVersion) "Registry and manifest Cache Vault carry no current candidate version"
-Assert-Condition ($cvRegistry.release.publishedAt -eq '2026-10-01' -and $cvSource.release.sourceCommit -eq 'eddbae7a2763d1994dae1e43e744ca8225d93eb3') "Registry and manifest Cache Vault date and source match the v0.3.1 release receipt"
-Assert-Condition ($cvRegistry.artifacts[0].sha256 -eq 'd0c59c440b1d5787c9319e1bdf8829f117ccaa2d64d3424dd6955a84fb975d45' -and $cvRegistry.artifacts[1].sha256 -eq '863f8a5846083cb0372e1046ac1e9363e6203b4880cc2c6a7ca0da8b1b451988') "Registry keeps distinct Windows ZIP and Android APK digests"
-Assert-Condition ($cvRegistry.verification.verificationType -notcontains 'REALITY_GATE' -and $cvRegistry.limits -match 'No Reality Gate canonical run') "Registry does not claim a v0.3.1 canonical Reality Gate run"
+Assert-Condition ($cvRegistry.release.publishedAt -eq '2026-12-11' -and $cvSource.release.sourceCommit -eq '70c1fc6503f6734ab7908336d646c5c89a22283b') "Registry and manifest Cache Vault date and source match the v1.0.0 release receipt"
+Assert-Condition ($cvRegistry.artifacts[0].sha256 -eq '6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d' -and $cvRegistry.artifacts[1].sha256 -eq '863f8a5846083cb0372e1046ac1e9363e6203b4880cc2c6a7ca0da8b1b451988') "Registry keeps distinct Windows ZIP and Android APK digests"
+Assert-Condition ($cvRegistry.verification.verificationType -contains 'REALITY_GATE' -and $cvSource.presentation.evidenceClass.REALITY_GATE -ceq 'MANIFEST_ONLY' -and $cvRegistry.verification.status -eq 'VERIFIED' -and @($cvRegistry.limits | Where-Object { $_ -match 'authenticated locally with HMAC; third parties cannot verify it independently' }).Count -eq 1) "Registry records the v1.0.0 Reality Gate run as named in the release receipt but not published, and says third parties cannot verify it"
 
 $psRegistry = $registryJson.products | Where-Object { $_.id -eq 'proofshot' }
 Assert-Condition ($psRegistry.release.publicVersion -eq '2.0.0') 'Registry ProofShot public version is 2.0.0'
@@ -169,7 +170,7 @@ $rgM = @($manifest.products | Where-Object { $_.id -eq 'reality-gate' } | Select
 $rgStatement = ([string]$rgM.statusStatement -replace '\s+', ' ').Trim()
 Assert-Condition ($rgStatement -match 'was later withdrawn after a security packaging defect' -and $rgStatement -match 'No current public download is offered' -and $rgStatement -match 'does not authorize or certify a successor public release' -and $rgStatement -notmatch '(?i)withdrawn (on|in) ') 'Reality Gate status statement is the dateless withdrawn statement'
 $routeFiles = @(Get-ChildItem $publicDir -Recurse -Filter 'index.html' -File | Where-Object { $_.FullName -notmatch '[\\/]__h14[\\/]' }) + @(Get-Item (Join-Path $publicDir '404.html'))
-Assert-Condition ($routeFiles.Count -eq 25) "Reality Gate sweep covers all 25 public routes (found $($routeFiles.Count))"
+Assert-Condition ($routeFiles.Count -eq 29) "Reality Gate sweep covers all 29 public routes (found $($routeFiles.Count))"
 $k2Forbidden = @(
     'Keep GitHub, GitLab, or Forgejo',
     'Local-first developer continuity for the Git workflow you already use'
@@ -237,7 +238,7 @@ foreach ($product in @($manifest.products)) {
     }
   }
 }
-Assert-Condition ($siteRoutes.Count -eq 25 -and $withheldLinks.Count -eq 0) "no published route links a recorded file the site does not offer (found: $($withheldLinks -join ', '))"
+Assert-Condition ($siteRoutes.Count -eq 29 -and $withheldLinks.Count -eq 0) "no published route links a recorded file the site does not offer (found: $($withheldLinks -join ', '))"
 $loOnboarding = [regex]::Match($loHtml, '(?s)<dl class="onboarding-list">.*?</dl>').Value
 Assert-Condition ($loOnboarding -match 'download the portable ZIP' -and $loOnboarding -notmatch '(?i)installer|\bEXE\b|\bAPK\b|Android Settings') 'Lights Out install, update and uninstall describe only the portable ZIP the site offers'
 Assert-Condition ($loHtml -match 'Also listed in SHA256SUMS\.txt \(not offered here\)' -and $loHtml -match 'This site does not offer that file' -and $loHtml -match 'also lists an unsigned installer EXE that this site does not offer' -and $loHtml -notmatch '(?i)download the installer EXE|installer EXE or the portable ZIP|installer EXE and the portable ZIP are both') 'Lights Out names the installer EXE only as a listed file the site does not offer'
@@ -270,7 +271,7 @@ $dot = [char]0x00B7
 $rec = @{}; foreach ($p in @($manifest.products)) { $rec[[string]$p.id] = $p }
 # R1 + pinned wording
 $k4Pills = [ordered]@{
-  'cache-vault' = "SHA-256 published $dot hosted CI failed"; 'lights-out' = "First-party qualification $dot unsigned"
+  'cache-vault' = "SHA-256 published $dot release receipt"; 'lights-out' = "First-party qualification $dot unsigned"
   'cleanroom' = "SHA-256 published $dot no release receipt"; 'ghostlayer' = "Owner-stamped receipt $dot unsigned"
   'forgecast' = "SHA-256 published $dot signed Android APK $([char]0x2014) production signing identity not yet established"; 'proofshot' = "Licensing finding open $dot unsigned" }
 $pillProblems = @()
@@ -284,7 +285,7 @@ foreach ($p in @($manifest.products | Where-Object { $_.visible })) {
 Assert-Condition ($pillProblems.Count -eq 0) "K4: every product Proof pill renders its authored status and none says 'verified' ($($pillProblems -join ', '))"
 # R2 record backing for the pill words
 $unsignedOk = $true; foreach ($id in @('lights-out','ghostlayer','proofshot')) { if (@($rec[$id].artifacts | Where-Object { $_.signingStatus -ne 'UNSIGNED' }).Count -gt 0) { $unsignedOk = $false } }
-Assert-Condition (@($rec['cache-vault'].tests | Where-Object { ([string]$_.result).StartsWith('FAILED') }).Count -ge 1 -and $null -eq $rec['cleanroom'].verification.receiptUrl -and $null -eq $rec['lights-out'].verification.receiptUrl -and [string]$rec['forgecast'].artifacts[0].signingStatus -ceq 'PRODUCTION_SIGNED' -and @($rec['proofshot'].limits | Where-Object { $_ -match 'licensing-authority finding remains unresolved' }).Count -ge 1 -and $unsignedOk) 'K4: each Proof pill word is backed by the release record (CI failure, no receipt, signing state, open finding)'
+Assert-Condition (-not [string]::IsNullOrWhiteSpace([string]$rec['cache-vault'].verification.receiptUrl) -and $null -eq $rec['cleanroom'].verification.receiptUrl -and $null -eq $rec['lights-out'].verification.receiptUrl -and [string]$rec['forgecast'].artifacts[0].signingStatus -ceq 'PRODUCTION_SIGNED' -and @($rec['proofshot'].limits | Where-Object { $_ -match 'licensing-authority finding remains unresolved' }).Count -ge 1 -and $unsignedOk) 'K4: each Proof pill word is backed by the release record (release receipt, no receipt, signing state, open finding)'
 # R3 one Cleanroom candidate string, backed by the record
 $crSource = $rec['cleanroom']
 $crProp = $crSource.PSObject.Properties['candidateStatus']

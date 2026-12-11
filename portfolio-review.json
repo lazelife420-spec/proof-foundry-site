@@ -3,7 +3,7 @@
   "reviewOnly": true,
   "activation": "NOT_AUTHORIZED",
   "registerSha256": "29efa3120b7c2ea04b5ec21098f71a2e91c4a8dbb91605fa150421c75a6d7b85",
-  "websiteReleaseTruthSha256": "bd118a03b469ebef0337a467060f73ed2c6e0f042eaf5c283cb7cfb71750b7c4",
+  "websiteReleaseTruthSha256": "b0b5f6b860b99e5013dda1d080cdff20c053f84efdf2e1328104a3c62b442fae",
   "appReferenceCommit": "1982486667749ebc6310e77738a0626e960e2690",
   "evidenceIds": [
     "PF-INDEX-20261101",
@@ -46,7 +46,7 @@
         {
           "id": "windows-public",
           "platform": "Windows",
-          "version": "0.3.1",
+          "version": "1.0.0",
           "availability": "PUBLISHED_METADATA_ONLY_NO_BINARY_FETCH",
           "observedAt": "2026-11-01T03:00:43.646Z",
           "evidenceIds": [
@@ -55,8 +55,8 @@
           ],
           "artifacts": [
             {
-              "filename": "CacheVault-v0.3.1-windows.zip",
-              "sha256": "d0c59c440b1d5787c9319e1bdf8829f117ccaa2d64d3424dd6955a84fb975d45",
+              "filename": "CacheVault-v1.0.0-windows.zip",
+              "sha256": "6d6eedf846d8214d1a5ca6db17b469aaceb9e2fb021ed11d0d3cf07072bf667d",
               "hashProvenance": "PUBLISHED_DIGEST_NOT_INDEPENDENTLY_REHASHED"
             }
           ]

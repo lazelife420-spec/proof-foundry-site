@@ -50,4 +50,16 @@
 /truth-files      /truth-files/              301
 /truth-files.html /truth-files/              301
 
+/pricing           /pricing/                 301
+/pricing.html      /pricing/                 301
+
+/terms             /terms/                   301
+/terms.html        /terms/                   301
+
+/privacy           /privacy/                 301
+/privacy.html      /privacy/                 301
+
+/refund            /refund/                  301
+/refund.html       /refund/                  301
+
 /security.txt     /.well-known/security.txt  301

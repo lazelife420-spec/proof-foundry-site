@@ -33,7 +33,7 @@ foreach ($p in $products) {
 $cvHtml = Get-Content (Join-Path $publicDir "cache-vault\index.html") -Raw -Encoding UTF8
 # Bind the transfer disclosure to its privacy section, not one obsolete suffix.
 $cvPrivacy = [regex]::Match($cvHtml, '(?s)<section\b[^>]*\bid="privacy-data-flow"[^>]*>.*?</section>').Value
-Assert-Condition ($cvPrivacy -match 'Network &amp; LAN companion egress' -and $cvPrivacy -match 'Optional pairing transfers selected clips directly over local Wi-Fi(?:;|\s|[.<])') "Cache Vault discloses local Wi-Fi / LAN companion transfer"
+Assert-Condition ($cvPrivacy -match 'Network &amp; LAN companion egress' -and $cvPrivacy -match 'Optional pairing \(Mobile Access, off by default\)[^<]*port 8742[^<]*no internet relay') "Cache Vault discloses opt-in LAN companion pairing (off by default, port 8742, no internet relay)"
 Assert-Condition ($cvHtml -notmatch 'clipboard history never leaves your device') "Cache Vault rejects universal 'never leaves your device' claim"
 Assert-Condition ($cvHtml -notmatch 'clipboard data never leaves this device') "Cache Vault rejects 'clipboard data never leaves this device'"
 

@@ -193,19 +193,23 @@ Assert-Truth ($LASTEXITCODE -eq 0 -and $homeMaterialDate -match '^\d{4}-\d{2}-\d
 # with their sitemap dates.
 # 2026-12-06 Lights Out v11.5.2: the same seven routes render the new release.
 # 2026-12-07 Lights Out v11.6.0: the same seven routes render the new release.
+# 2026-12-11 Cache Vault v1.0.0: /, /cache-vault/, /software/, /roadmap/, /support/,
+# /proof/ and /truth-files/cache-vault/ render the new release; their literals move
+# with their sitemap dates.
 $reconciledLastmod = @{
-  'https://theprooffoundry.com/' = (@($homeMaterialDate, '2026-12-07') | Sort-Object | Select-Object -Last 1)
+  'https://theprooffoundry.com/' = (@($homeMaterialDate, '2026-12-11') | Sort-Object | Select-Object -Last 1)
   'https://theprooffoundry.com/about/' = '2026-11-05'
-  'https://theprooffoundry.com/cache-vault/' = '2026-12-03'
+  'https://theprooffoundry.com/cache-vault/' = '2026-12-11'
   'https://theprooffoundry.com/lights-out/' = '2026-12-07'
   'https://theprooffoundry.com/proofshot/' = '2026-12-03'
   'https://theprooffoundry.com/reality-gate/' = '2026-12-03'
-  'https://theprooffoundry.com/roadmap/' = '2026-12-07'
-  'https://theprooffoundry.com/software/' = '2026-12-07'
-  'https://theprooffoundry.com/support/' = '2026-12-07'
-  'https://theprooffoundry.com/proof/' = '2026-12-07'
+  'https://theprooffoundry.com/roadmap/' = '2026-12-11'
+  'https://theprooffoundry.com/software/' = '2026-12-11'
+  'https://theprooffoundry.com/support/' = '2026-12-11'
+  'https://theprooffoundry.com/proof/' = '2026-12-11'
   'https://theprooffoundry.com/truth-files/' = '2026-11-05'
   'https://theprooffoundry.com/truth-files/lights-out/' = '2026-12-07'
+  'https://theprooffoundry.com/truth-files/cache-vault/' = '2026-12-11'
 }
 foreach ($kv in $headLastmod.GetEnumerator()) {
   if ($kv.Key -eq 'https://theprooffoundry.com/proof-standard/') { continue }
